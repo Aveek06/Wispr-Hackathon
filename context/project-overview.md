@@ -131,6 +131,10 @@ language.
   input
 - Screens S1 to S6, failure paths, rules, one-LLM check,
   emergency script, evaluation harness
+- Screenshot upload (added 2026-11-29 at the user's request):
+  Gemini transcribes the picture, then the text follows the
+  pasted-message path. Image held in memory only, never stored;
+  it is sent to the Gemini API to be read.
 - 15 Indian scam types with 3 team-written phrases each
   (`scam_patterns.json`)
 

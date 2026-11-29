@@ -120,6 +120,13 @@ change.
   `LLM_THINKING_LEVEL=minimal` (about 2 to 3 s per check).
   Gemini 3.5 flash with default thinking timed out; the service
   also gives temporary 503/429 under load.
+- Screenshot upload built 2026-11-29 (user request): backend
+  `/api/check-image`, UI link on home, content lines
+  `home_screenshot` and `err_image_unreadable`, 13 new tests (50
+  total pass). Live test with 6 generated images (English and
+  Hindi scam SMS, JPEG, benign SMS, prompt-injection image, no-text
+  photo): all handled correctly, 6 to 8 s each. Not yet tried from
+  a real phone gallery/camera. Not in `eval.py`.
 - Eval 2026-11-29 (gemini-3.5-flash-lite, minimal): dev 33/33
   scams caught, 0 called safe, 0/18 false alarms; hidden 22/22,
   0 called safe, 0/12 false alarms, 6/6 ambiguous -> unsure. The

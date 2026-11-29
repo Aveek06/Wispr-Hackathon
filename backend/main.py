@@ -1,3 +1,6 @@
+import base64
+import binascii
+
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -27,6 +30,22 @@ async def health():
 @app.post("/api/check")
 async def api_check(req: CheckRequest):
     return await check.run_check(req.text, req.input_type, req.triage)
+
+
+class ImageCheckRequest(BaseModel):
+    image: str = Field(min_length=1, max_length=6_000_000, description="base64 of a JPEG, PNG or WebP screenshot")
+
+
+@app.post("/api/check-image")
+async def api_check_image(req: ImageCheckRequest):
+    try:
+        data = base64.b64decode(req.image, validate=True)
+    except (binascii.Error, ValueError):
+        return {"status": "err_image_unreadable"}
+    mime = check.sniff_image(data)
+    if not mime or len(data) > check.MAX_IMAGE_BYTES:
+        return {"status": "err_image_unreadable"}
+    return await check.run_image_check(mime, req.image)
 
 
 @app.post("/api/flow-token")

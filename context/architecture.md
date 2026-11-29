@@ -115,6 +115,20 @@ command and no keys. Requirements, all binding:
 6. The response is codes only; the client maps them to text from
    `content/`.
 
+## Screenshot Path (added 2026-11-29)
+
+- `POST /api/check-image` takes `{image: <base64>}` (JPEG, PNG or
+  WebP; the browser shrinks it to 1600 px JPEG first; max 4 MB
+  decoded, 6 MB base64). The type is sniffed from the bytes, never
+  trusted from the client.
+- `check.run_image_check`: one Gemini call transcribes the picture
+  (returns only `text` and `readable`; 8 s budget), then
+  `run_check(text, "pasted")` runs the normal pipeline. Unreadable
+  or under 5 characters returns `err_image_unreadable`.
+- The image is never written to disk or logged; it is forwarded to
+  the Gemini API only. The transcript is untrusted and stays inside
+  `<message>` tags. Total time is about 6 to 8 s (two model calls).
+
 ## Invariants
 
 1. The AI only decides what is happening. It never produces text

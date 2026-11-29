@@ -7,6 +7,7 @@
   "home_speak": { "text": "Speak" },
   "home_emergency": { "text": "I already shared an OTP or sent money" },
   "home_paste": { "text": "Paste a message" },
+  "home_screenshot": { "text": "Upload a screenshot" },
 
   "listening_title": { "text": "Speak now. I am listening." },
   "btn_stop": { "text": "Stop" },
@@ -102,6 +103,7 @@
   "err_spoken_link": { "text": "I can't check a spoken link or number properly. Please paste the message instead." },
   "err_model": { "text": "I couldn't check this. Please ask someone you trust." },
   "mic_denied": { "text": "Please allow the microphone so I can hear you." },
+  "err_image_unreadable": { "text": "I couldn't read this picture. Please try a clearer screenshot, or paste the message." },
   "key_not_set_flow": { "text": "Voice is not set up yet. The speech key is not set. Please paste the message instead." },
   "key_not_set_llm": { "text": "The checker is not set up yet. The AI key is not set." },
 

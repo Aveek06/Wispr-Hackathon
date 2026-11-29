@@ -34,6 +34,27 @@ def test_check_key_not_set(monkeypatch):
     assert res.status_code == 200 and res.json() == {"status": "key_not_set_llm"}
 
 
+TINY_PNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
+
+
+def test_check_image_key_not_set(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    res = client.post("/api/check-image", json={"image": TINY_PNG})
+    assert res.status_code == 200 and res.json() == {"status": "key_not_set_llm"}
+
+
+def test_check_image_rejects_non_images_without_calling_the_model(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "placeholder")
+    unreadable = {"status": "err_image_unreadable"}
+    assert client.post("/api/check-image", json={"image": "not base64 !!!"}).json() == unreadable
+    assert client.post("/api/check-image", json={"image": "aGVsbG8gd29ybGQ="}).json() == unreadable
+    assert client.post("/api/check-image", json={"image": ""}).status_code == 422
+
+
+def test_check_image_rejects_oversized_body():
+    assert client.post("/api/check-image", json={"image": "A" * 6_000_001}).status_code == 422
+
+
 def test_check_validates_input():
     assert client.post("/api/check", json={"text": ""}).status_code == 422
     assert client.post("/api/check", json={"text": "x" * 2001}).status_code == 422

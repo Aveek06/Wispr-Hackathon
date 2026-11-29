@@ -15,8 +15,17 @@ class LLMError(Exception):
     pass
 
 
-async def generate_json(system: str, user: str, schema: dict, timeout: float = 9.0) -> dict | None:
-    """Return the parsed JSON object, or None if the model's text is not valid JSON."""
+async def generate_json(
+    system: str,
+    user: str,
+    schema: dict,
+    timeout: float = 9.0,
+    image: tuple[str, str] | None = None,
+) -> dict | None:
+    """Return the parsed JSON object, or None if the model's text is not valid JSON.
+
+    `image` is an optional (mime type, base64 data) pair sent alongside the text.
+    """
     provider = config.llm_provider()
     if provider != "gemini":
         raise LLMError(f"unsupported provider: {provider}")
@@ -37,9 +46,11 @@ async def generate_json(system: str, user: str, schema: dict, timeout: float = 9
         generation["thinkingConfig"] = {"thinkingBudget": budget}
 
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{config.llm_model()}:generateContent"
+    parts = [{"inlineData": {"mimeType": image[0], "data": image[1]}}] if image else []
+    parts.append({"text": user})
     body = {
         "systemInstruction": {"parts": [{"text": system}]},
-        "contents": [{"role": "user", "parts": [{"text": user}]}],
+        "contents": [{"role": "user", "parts": parts}],
         "generationConfig": generation,
     }
     try:

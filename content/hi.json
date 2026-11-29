@@ -7,6 +7,7 @@
   "home_speak": { "text": "बोलिए", "reviewed": false },
   "home_emergency": { "text": "मैंने OTP बता दिया या पैसे भेज दिए", "reviewed": false },
   "home_paste": { "text": "मैसेज चिपकाइए", "reviewed": false },
+  "home_screenshot": { "text": "स्क्रीनशॉट डालिए", "reviewed": false },
 
   "listening_title": { "text": "बोलिए, हम सुन रहे हैं।", "reviewed": false },
   "btn_stop": { "text": "रोकिए", "reviewed": false },
@@ -102,6 +103,7 @@
   "err_spoken_link": { "text": "बोला हुआ लिंक या नंबर ठीक से नहीं जाँचा जा सकता। कृपया मैसेज यहाँ चिपकाइए।", "reviewed": false },
   "err_model": { "text": "जाँच नहीं हो पाई। कृपया किसी भरोसेमंद व्यक्ति से पूछिए।", "reviewed": false },
   "mic_denied": { "text": "कृपया माइक चालू कीजिए ताकि आपकी बात सुनी जा सके।", "reviewed": false },
+  "err_image_unreadable": { "text": "यह तस्वीर पढ़ी नहीं जा सकी। कृपया साफ़ स्क्रीनशॉट डालिए, या मैसेज चिपकाइए।", "reviewed": false },
   "key_not_set_flow": { "text": "आवाज़ अभी चालू नहीं है। स्पीच की चाबी (key) नहीं लगी है। कृपया मैसेज यहाँ चिपकाइए।", "reviewed": false },
   "key_not_set_llm": { "text": "जाँच अभी चालू नहीं है। AI की चाबी (key) नहीं लगी है।", "reviewed": false },
 

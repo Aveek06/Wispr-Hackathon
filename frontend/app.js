@@ -10,6 +10,9 @@ const CONFIG = {
   FLOW_FINAL_TIMEOUT_MS: 8000,
   FLOW_OPEN_TIMEOUT_MS: 5000,
   CHECK_TIMEOUT_MS: 11000,
+  IMAGE_CHECK_TIMEOUT_MS: 22000,
+  IMAGE_MAX_SIDE: 1600,
+  IMAGE_QUALITY: 0.85,
   MIN_WORDS: 3,
   TRIAGE_WORDS: 8,
   SAMPLE_RATE: 16000,
@@ -541,17 +544,55 @@ function showTriage() {
 
 /* ---------- checking and S4 result ---------- */
 
-async function doCheck(text, inputType, triage = null) {
+const doCheck = (text, inputType, triage = null) =>
+  runCheckRequest("/api/check", { text, input_type: inputType, triage }, CONFIG.CHECK_TIMEOUT_MS);
+
+/** The picture is shrunk in the browser, sent once, and never stored. */
+async function fileToJpegBase64(file) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, CONFIG.IMAGE_MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  const canvasCtx = canvas.getContext("2d");
+  canvasCtx.fillStyle = "white";
+  canvasCtx.fillRect(0, 0, canvas.width, canvas.height);
+  canvasCtx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  if (bitmap.close) bitmap.close();
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", CONFIG.IMAGE_QUALITY));
+  if (!blob) throw new Error("no image");
+  const dataUrl = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+  return String(dataUrl).split(",")[1];
+}
+
+async function handleScreenshot(file) {
+  if (!file) return;
+  let image;
+  try {
+    image = await fileToJpegBase64(file);
+  } catch (e) {
+    showError(line("err_image_unreadable"));
+    return;
+  }
+  runCheckRequest("/api/check-image", { image }, CONFIG.IMAGE_CHECK_TIMEOUT_MS);
+}
+
+async function runCheckRequest(url, payload, timeoutMs) {
   show("checking");
   speakSeq([line("check_loading")]);
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), CONFIG.CHECK_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   let data;
   try {
-    const res = await fetch("/api/check", {
+    const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, input_type: inputType, triage }),
+      body: JSON.stringify(payload),
       signal: controller.signal,
     });
     data = res.ok ? await res.json() : { status: "err_model" };
@@ -565,7 +606,7 @@ async function doCheck(text, inputType, triage = null) {
 
 function renderOutcome(data) {
   if (data.status === "ok") { renderResult(data); return; }
-  const known = ["err_language", "err_spoken_link", "key_not_set_llm"];
+  const known = ["err_language", "err_spoken_link", "key_not_set_llm", "err_image_unreadable"];
   showError(line(known.includes(data.status) ? data.status : "err_model"));
 }
 
@@ -828,6 +869,12 @@ function wire() {
   $("btn-speak").addEventListener("click", () => { state.failures = 0; startListening(); });
   $("btn-emergency").addEventListener("click", startEmergency);
   $("btn-paste").addEventListener("click", showTextBox);
+  $("btn-screenshot").addEventListener("click", () => $("file-input").click());
+  $("file-input").addEventListener("change", (event) => {
+    const file = event.target.files && event.target.files[0];
+    event.target.value = "";
+    handleScreenshot(file);
+  });
   $("btn-stop").addEventListener("click", () => { if (state.ctl) state.ctl.stop(); });
 
   $("btn-confirm-yes").addEventListener("click", () => {
