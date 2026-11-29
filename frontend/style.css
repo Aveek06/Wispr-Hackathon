@@ -24,12 +24,18 @@
 
 * { box-sizing: border-box; }
 
+/* The root stays at the browser default (16px) so every rem token below means what it says */
+html { font-size: 100%; }
+
 html, body {
   margin: 0;
   overflow-x: clip;
   background: var(--bg-base);
   color: var(--text-primary);
   font-family: var(--font-sans);
+}
+
+body {
   font-size: var(--text-body);
   line-height: 1.4;
 }
