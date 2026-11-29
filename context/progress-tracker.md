@@ -9,24 +9,27 @@ change.
   and 9 of the build plan are written locally but NOT committed
   and NOT yet verified end to end. See Blockers.
 
-## Blockers (2026-11-29)
+## Status and blockers (2026-11-29)
 
-- GitHub: `gh` token for account Aveek06 is invalid. User must
-  run `gh auth login -h github.com`; then create repo
-  `Wispr-Hackathon`, commit and push.
-- Docker Desktop engine will not start: WSL is not installed
-  (`wsl --status` says so) and the Docker backend never starts.
-  Fix needs admin and a reboot (`wsl --install --no-distribution`,
-  or the Hyper-V backend). `docker compose up` is therefore NOT
-  yet verified. Fallback idea: verify in CI after pushing.
+- Resolved: repo is public at
+  https://github.com/Aveek06/Wispr-Hackathon (branch main, first
+  commit pushed). CI run 46276651693 passed both jobs: pytest +
+  node --check, and `docker compose up --build` from a clean clone
+  with no .env (main screen served, flow-token returns 503
+  key_not_set_flow, check returns key_not_set_llm).
+- Local Docker Desktop still will not start (WSL not installed;
+  needs admin and a reboot). Not needed now: CI verifies compose.
 - Frontend JS: syntax-checked OK with a portable Node 22 (user
   approved the download; kept in the session scratchpad, not in
   the repo). Pure logic (template fill, amount and digit parsing,
   UPI normalisation) tested under Node: all correct. The UI has
   still never been run in a real browser.
-- CI: `.github/workflows/ci.yml` written (pytest, node --check,
-  and `docker compose up --build` with no .env, then curl checks).
-  It cannot run until the repo is pushed, which needs `gh` login.
+- CI: `.github/workflows/ci.yml` (pytest, node --check, and
+  `docker compose up --build` with no .env, then curl checks) runs
+  on every push.
+- Still to do: README for the repo, Flow and Gemini keys (local
+  `.env`, never committed), real-browser test of the UI on a
+  phone, run `eval.py`, demo video, PDF deck, optional Render link.
 - Wispr Flow key not yet provided; the voice path is untested and
   the Flow WebSocket packet format (raw PCM vs WAV) is ambiguous
   in the docs (`?flowwav=1` toggles WAV).
