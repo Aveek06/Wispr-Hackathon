@@ -23,7 +23,8 @@ const SAFE = { verdict: "safe", scam_type: null, evidence: [], bank_reminder: tr
   const report = {};
   const run = (fn, ...args) => page.evaluate(fn, ...args);
   const snap = async (name) => {
-    await new Promise((r) => setTimeout(r, 300));
+    await run(() => document.fonts.ready.then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))));
+    await new Promise((r) => setTimeout(r, 700));
     await page.screenshot({ path: `${outDir}/${name}.png`, fullPage: true });
     report[name] = await run(() => {
       const visible = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden"; };
@@ -34,8 +35,10 @@ const SAFE = { verdict: "safe", scam_type: null, evidence: [], bank_reminder: tr
       });
       const texts = [...screen.querySelectorAll("p, h1, li")].filter(visible).map((el) => Math.round(parseFloat(getComputedStyle(el).fontSize)));
       const last = controls.length ? screen.querySelectorAll("button, a.btn, input, textarea") : [];
+      const cs = getComputedStyle(screen);
       return {
         screen: screen.dataset.screen,
+        paint: { display: cs.display, opacity: cs.opacity, bg: cs.backgroundColor, color: cs.color, fonts: [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family + " " + f.weight).slice(0, 8) },
         viewport: [innerWidth, innerHeight],
         pageHeight: document.documentElement.scrollHeight,
         needsScroll: document.documentElement.scrollHeight > innerHeight + 2,
