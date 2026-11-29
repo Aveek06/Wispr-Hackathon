@@ -127,6 +127,15 @@ change.
   Hindi scam SMS, JPEG, benign SMS, prompt-injection image, no-text
   photo): all handled correctly, 6 to 8 s each. Not yet tried from
   a real phone gallery/camera. Not in `eval.py`.
+- Redesign merged to main (2026-11-29): new design system, Khula
+  font self-hosted, see `context/ui-context.md`.
+- Submission drafts (kept out of the public repo, in `docs/`):
+  `pitch-deck-text.md` v2 (10 slides plus a fill-in list: track,
+  team, links, two statistics to verify, market share, price per
+  check, Wispr Flow claim) and `demo-video-script.md` (3-minute run
+  of show, checklist). Still to do by the user: Render service from
+  `render.yaml`, real-phone test, record and upload the video (3
+  min max), export the deck to PDF, submit once by 30 Nov 11:59 pm.
 - Prompt tightened 2026-11-29 after the user saw the same
   advice repeatedly and we found "this is a scam call" returned
   safe. Added: prompt rule (never safe when the speaker says it is
