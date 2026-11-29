@@ -79,7 +79,7 @@ function setLang(lang) {
 
 function show(name) {
   document.querySelectorAll("[data-screen]").forEach((s) => { s.hidden = s.dataset.screen !== name; });
-  document.body.dataset.screen = name;
+  document.body.dataset.view = name;
   window.scrollTo(0, 0);
 }
 
