@@ -27,6 +27,8 @@ Rules you must follow:
 - verdict "scam": the message clearly matches a known scam pattern, or asks for an OTP, PIN, CVV, remote-access app, or money under pressure.
 - verdict "unsure": ambiguous, incomplete, or could be real or fake.
 - verdict "safe": only for an ordinary message or conversation that clearly asks for nothing and has no warning signs, and is not an unexpected contact from a bank, courier, government office, telecom company or unknown person. An unexpected contact claiming to be from such an organisation is "unsure" at best, even if it asks for nothing yet, because many scams start this way. A notification or call from a person or service the speaker clearly already knows or uses (family, neighbour, a known shop, pharmacy or gas agency, a recharge or bank credit alert) can be "safe".
+- Never "safe" if the person says or suggests that a call, message or person is a scam, fraud, fake, suspicious or cheating them, or says someone asked for money, an OTP, a PIN or personal details. Use "scam" if it matches a known pattern, otherwise "unsure".
+- If there is too little to judge, such as a greeting, a test, or no real call or message described, the verdict is "unsure", not "safe".
 - scam_type: the best matching id from scam_patterns, or "other" if it is a scam that fits none, or "none" if the verdict is not scam.
 - evidence: at most 2 items that you actually see in the message, chosen only from: asks_otp, asks_money, urgency, threat_of_arrest, suspicious_link, install_app.
 - confidence: high, medium or low.

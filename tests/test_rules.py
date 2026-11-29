@@ -40,6 +40,15 @@ def test_keywords():
     assert flags("my daughter will visit on Saturday") == []
 
 
+def test_scam_words_are_flagged_in_english_hinglish_and_hindi():
+    assert "keyword_scam_words" in flags("this is a scam call")
+    assert "keyword_scam_words" in flags("I think someone is trying to cheat me")
+    assert "keyword_scam_words" in flags("ye dhokha lag raha hai")
+    assert "keyword_scam_words" in flags("यह ठगी है")
+    assert "keyword_scam_words" in flags("this is a fake link")
+    assert "keyword_scam_words" not in flags("my daughter will visit on Saturday")
+
+
 def test_numbers_extracted_not_short_amounts():
     found = rules.analyze("Pay Rs 1,420 or call +91 98765 43210 now, 25,00,000 prize")
     assert found["numbers"] == ["+91 98765 43210"]

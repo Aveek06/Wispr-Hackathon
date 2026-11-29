@@ -78,9 +78,9 @@ Latest run (2026-11-29, `gemini-3.5-flash-lite`, thinking level `minimal`, about
 | Split | Scams called scam | Scams called safe | False alarms (safe called scam) | Not-sure cases |
 | --- | --- | --- | --- | --- |
 | Dev (60) | 33 of 33 | 0 | 0 of 18 | 8 not sure, 1 scam |
-| Hidden (40) | 22 of 22 | 0 | 0 of 12 | 6 of 6 not sure |
+| Hidden (40) | 22 of 22 | 0 | 0 of 12 | 5 not sure, 1 scam |
 
-The prompt was tuned on the dev split only. These are small, team-written test sets, so treat them as a smoke test, not proof of real-world accuracy. The model service sometimes returns temporary overload errors; the app then says "I couldn't check this. Please ask someone you trust."
+The prompt was tuned on the dev split only. A message in which the speaker says it is a scam, fraud or suspicious can never be called safe: the rules add a flag for those words (English, Hinglish and Hindi), and a flag forces any safe answer down to not sure. These are small, team-written test sets, so treat them as a smoke test, not proof of real-world accuracy. The model service sometimes returns temporary overload errors; the app then says "I couldn't check this. Please ask someone you trust."
 
 GitHub Actions runs the tests, a JavaScript syntax check, and `docker compose up --build` from a clean clone with no `.env`, then checks the main screen and the "key not set" responses.
 

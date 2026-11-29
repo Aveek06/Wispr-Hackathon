@@ -90,6 +90,19 @@ def test_rules_flags_force_unsure_end_to_end(monkeypatch):
     assert out["status"] == "ok" and out["verdict"] == "unsure"
 
 
+def test_saying_it_is_a_scam_is_never_called_safe(monkeypatch):
+    model_says(monkeypatch, good())  # even if the model wrongly says safe with high confidence
+    for text in ["this is a scam call", "ye fraud lag raha hai", "मुझे लगता है यह धोखा है"]:
+        out = run(text)
+        assert out["verdict"] == "unsure", text
+        assert "keyword_scam_words" in out["flags"]
+
+
+def test_prompt_tells_the_model_about_scam_words_and_thin_input():
+    assert "Never \"safe\" if the person says" in check.SYSTEM_PROMPT
+    assert "too little to judge" in check.SYSTEM_PROMPT
+
+
 def test_no_key_returns_key_not_set(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     assert run("hello there my friend")["status"] == "key_not_set_llm"

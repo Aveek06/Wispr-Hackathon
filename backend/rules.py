@@ -43,6 +43,12 @@ KEYWORDS = {
     ),
 }
 
+# The speaker themselves says it looks like a scam: never let the model call that "safe".
+KEYWORDS["keyword_scam_words"] = re.compile(
+    r"(?i)\b(?:scams?|scammers?|fraud(?:ster)?s?|fake|cheat(?:ed|ing|er)?|suspicious|phishing|dhoka|dhokha|thag|thagi)\b"
+    r"|धोखा|धोखाधड़ी|ठग|ठगी|फ्रॉड|फ़्रॉड|नकली|संदिग्ध"
+)
+
 BANKISH = re.compile(
     r"(?i)\b(bank|card|account|a/c|kyc|upi|atm|debit|credit)\b|बैंक|कार्ड|खाता|खाते|केवाईसी"
 )

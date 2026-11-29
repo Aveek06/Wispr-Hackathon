@@ -127,6 +127,18 @@ change.
   Hindi scam SMS, JPEG, benign SMS, prompt-injection image, no-text
   photo): all handled correctly, 6 to 8 s each. Not yet tried from
   a real phone gallery/camera. Not in `eval.py`.
+- Prompt tightened 2026-11-29 after the user saw the same
+  advice repeatedly and we found "this is a scam call" returned
+  safe. Added: prompt rule (never safe when the speaker says it is
+  a scam/fraud/suspicious or someone asked for money/OTP/PIN/
+  details; too little to judge is unsure), and a code-level flag
+  `keyword_scam_words` (English, Hinglish, Hindi) that forces
+  safe -> unsure. 60 tests pass. Eval after: dev 33/33, 0 safe,
+  0/18 false alarms; hidden 22/22, 0 safe, 0/12 false alarms, one
+  ambiguous hidden case moved from unsure to scam (not a safety
+  issue). Hidden set was run again only as a confirmation, no
+  tuning on it. The arrest advice shows only for `digital_arrest`;
+  it is chosen by the model per message, not hard coded.
 - Merged `ui-polish` into main (fast-forward, 2026-11-29).
 - Render live link: `render.yaml` Blueprint added (Docker web
   service, free plan, PORT 3000, health check /api/health, secrets
