@@ -52,6 +52,14 @@ def thinking_level() -> str | None:
     return level if level in {"minimal", "low", "medium", "high"} else None
 
 
+def rate_limit_per_minute() -> int:
+    """Checks allowed per visitor per minute. 0 turns the limit off."""
+    try:
+        return int(env("RATE_LIMIT_PER_MIN", "60"))
+    except ValueError:
+        return 60
+
+
 def safe_verdict_enabled() -> bool:
     if SAFE_OFF_FLAG.exists():
         return False

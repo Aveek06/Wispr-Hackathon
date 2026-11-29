@@ -35,9 +35,14 @@ Every variable is optional. Placeholders are in `.env.example`.
 | `LLM_MODEL` | Model name. Default `gemini-3.5-flash-lite`. | Default is used. |
 | `LLM_THINKING_LEVEL` | Optional. For Gemini 3 models: `minimal`, `low`, `medium` or `high`. Lower is faster. Default `minimal`. | Default is used. |
 | `LLM_THINKING_BUDGET` | Optional integer for older Gemini 2.5 models. Caps thinking tokens. | Not sent. |
+| `RATE_LIMIT_PER_MIN` | Checks allowed per visitor per minute (screenshots get a quarter of this). `0` turns it off. Counters live in memory only. | `60`. |
 | `SAFE_VERDICT_ENABLED` | Set to `false` to turn off the "looks safe" verdict. Everything safe becomes "not sure". | `true`. |
 
 Keys never reach the browser. The browser only gets a short-lived Wispr Flow token.
+
+## Deploy it (Render)
+
+`render.yaml` describes a Docker web service for [Render](https://render.com). In Render choose New, then Blueprint, pick this repository and apply. Then open the service, go to Environment, and add `GEMINI_API_KEY` (and `FLOW_API_KEY` if you have one). The microphone needs HTTPS, which Render provides. Render's free plan puts the service to sleep when idle, so the first request after a pause can take about a minute.
 
 ## How it works
 

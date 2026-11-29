@@ -127,8 +127,16 @@ change.
   Hindi scam SMS, JPEG, benign SMS, prompt-injection image, no-text
   photo): all handled correctly, 6 to 8 s each. Not yet tried from
   a real phone gallery/camera. Not in `eval.py`.
-- UI polish on branch `ui-polish` (2026-11-29, not yet merged to
-  main): found via CI screenshots that the root font-size bug
+- Merged `ui-polish` into main (fast-forward, 2026-11-29).
+- Render live link: `render.yaml` Blueprint added (Docker web
+  service, free plan, PORT 3000, health check /api/health, secrets
+  GEMINI_API_KEY and FLOW_API_KEY set in the dashboard by the user).
+  Per-visitor in-memory rate limit added (`RATE_LIMIT_PER_MIN`,
+  default 60; screenshots a quarter; global cap 10x) so a public
+  link cannot burn the Gemini quota; 57 tests pass. The service
+  itself is NOT created yet: it needs the user's Render account
+  (New > Blueprint > this repo). Free plan sleeps when idle.
+- UI polish (was on branch `ui-polish`): found via CI screenshots that the root font-size bug
   (`html` at 26px) made every rem 1.6x too big (buttons ~117px,
   every result screen 1500 to 1900px tall). Fixed: root 16px, so
   buttons are 72px, body 26px, lead 30px. Also added shape-coded

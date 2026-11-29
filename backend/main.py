@@ -1,14 +1,28 @@
 import base64
 import binascii
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from . import check, config, flow
+from . import check, config, flow, ratelimit
 
 app = FastAPI(title="ScamChecker", docs_url=None, redoc_url=None)
+
+RATE_LIMITED = {"status": "rate_limited"}
+
+
+def too_many(request: Request, bucket: str, divisor: int = 1) -> bool:
+    """True if this visitor, or the whole service, has used up its checks for the minute."""
+    limit = config.rate_limit_per_minute()
+    if limit <= 0:
+        return False
+    forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    visitor = forwarded or (request.client.host if request.client else "unknown")
+    per_visitor = max(1, limit // divisor)
+    # The global cap still holds if someone fakes the forwarded address.
+    return not (ratelimit.allow(f"{bucket}:{visitor}", per_visitor) and ratelimit.allow(f"{bucket}:all", limit * 10))
 
 
 class CheckRequest(BaseModel):
@@ -28,7 +42,9 @@ async def health():
 
 
 @app.post("/api/check")
-async def api_check(req: CheckRequest):
+async def api_check(req: CheckRequest, request: Request):
+    if too_many(request, "check"):
+        return JSONResponse(RATE_LIMITED, status_code=429)
     return await check.run_check(req.text, req.input_type, req.triage)
 
 
@@ -37,7 +53,9 @@ class ImageCheckRequest(BaseModel):
 
 
 @app.post("/api/check-image")
-async def api_check_image(req: ImageCheckRequest):
+async def api_check_image(req: ImageCheckRequest, request: Request):
+    if too_many(request, "image", divisor=4):
+        return JSONResponse(RATE_LIMITED, status_code=429)
     try:
         data = base64.b64decode(req.image, validate=True)
     except (binascii.Error, ValueError):
@@ -49,7 +67,9 @@ async def api_check_image(req: ImageCheckRequest):
 
 
 @app.post("/api/flow-token")
-async def api_flow_token():
+async def api_flow_token(request: Request):
+    if too_many(request, "token"):
+        return JSONResponse(RATE_LIMITED, status_code=429)
     try:
         return await flow.create_client_token()
     except flow.FlowKeyNotSet:
