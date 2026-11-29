@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ScamChecker launch video</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); }
+    #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); font-family: var(--font-sans); color: var(--ink); }
+    #stage > * { position: absolute; }
+
+    /* hook */
+    #hook { inset: 0; background: var(--ink); color: var(--on-color); }
+    #ring { left: 160px; top: 150px; width: 150px; height: 150px; transform-origin: 50% 70%; }
+    #ring svg { width: 150px; height: 150px; fill: none; stroke: var(--on-color); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    #caller { left: 340px; top: 170px; font-size: 40px; font-weight: 600; color: var(--line); line-height: 1.2; }
+    #hook1, #hook2 { left: 160px; width: 1600px; margin: 0; font-size: 112px; font-weight: 800; line-height: 1.08; }
+    #hook1 { top: 400px; }
+    #hook2 { top: 640px; }
+    #hook2 .under { display: inline-block; border-bottom: 14px solid var(--alarm); }
+
+    /* phone scenes */
+    #halo { left: 1004px; top: -20px; width: 1120px; height: 1120px; border-radius: 50%; opacity: 0.16; }
+    #caption { left: 130px; top: 0; width: 1000px; height: 1080px; }
+    #cap1, #cap2 { position: absolute; left: 0; margin: 0; }
+    #cap1 { top: 330px; font-size: 108px; font-weight: 800; line-height: 1.06; white-space: pre-line; }
+    #cap2 { top: 640px; font-size: 44px; font-weight: 600; line-height: 1.3; color: var(--ink-soft); width: 880px; }
+    #phone { left: 1270px; top: 70px; width: 449px; height: 939px; border-radius: 68px; background: #0E141B; box-shadow: 0 40px 90px rgb(22 32 43 / 0.28); }
+    #screen { position: absolute; left: 14px; top: 14px; width: 421px; height: 911px; border-radius: 54px; overflow: hidden; background: var(--paper); }
+    #app { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform: scale(1.0794872); transform-origin: 0 0; background: var(--paper); }
+    #tap { left: 0; top: 0; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 8px solid var(--ink); opacity: 0; }
+    #sms { left: 300px; top: 560px; width: 640px; padding: 30px 34px; border-radius: 28px; background: #FFFFFF; box-shadow: 0 24px 60px rgb(22 32 43 / 0.22); font-size: 34px; line-height: 1.3; }
+    #sms .from { font-size: 26px; font-weight: 600; color: var(--ink-soft); margin-bottom: 10px; }
+    #sms .scan { position: absolute; left: 0; right: 0; height: 6px; background: var(--voice); top: 0; opacity: 0; }
+
+    /* outro */
+    #outro { inset: 0; background: var(--ink); color: var(--on-color); }
+    #o1 { left: 160px; top: 250px; margin: 0; font-size: 230px; font-weight: 800; line-height: 1; }
+    #o2 { left: 164px; top: 520px; margin: 0; font-size: 72px; font-weight: 600; line-height: 1.2; }
+    #o3 { left: 164px; top: 700px; margin: 0; font-size: 40px; font-weight: 600; color: var(--line); line-height: 1.4; }
+    #o4 { left: 164px; top: 900px; margin: 0; font-size: 34px; font-weight: 400; color: var(--line); line-height: 1.4; }
+    #o-bar { left: 164px; top: 495px; width: 520px; height: 10px; background: var(--alarm); transform-origin: 0 50%; }
+  </style>
+</head>
+<body>
+<div id="stage">
+  <div id="halo"></div>
+  <div id="caption"><p id="cap1"></p><p id="cap2"></p></div>
+  <div id="phone"><div id="screen"><iframe id="app" title="ScamChecker"></iframe></div></div>
+  <div id="tap"></div>
+  <div id="sms">
+    <div class="from">VM-BANKINFO</div>
+    <div>Dear customer, your account will be blocked today. Update KYC now: bit.ly/bank-kyc-upd8</div>
+    <div class="scan"></div>
+  </div>
+
+  <div id="hook">
+    <div id="ring"><svg viewBox="0 0 24 24"><path d="M6.6 3.5 9 3l1.6 4-2 1.4a12 12 0 0 0 6 6l1.4-2 4 1.6-.5 2.4a2 2 0 0 1-2 1.6A16 16 0 0 1 5 5.5a2 2 0 0 1 1.6-2Z"/></svg></div>
+    <div id="caller">Incoming call<br>Unknown number</div>
+    <p id="hook1">“Your card will be blocked today.”</p>
+    <p id="hook2">“Just read me the <span class="under">OTP</span>.”</p>
+  </div>
+
+  <div id="outro">
+    <p id="o1">ScamChecker</p>
+    <div id="o-bar"></div>
+    <p id="o2">Speak, and hear if it is a scam.</p>
+    <p id="o3">100 test cases in English, Hindi and Hinglish.<br>All 55 scams caught. None called safe.</p>
+    <p id="o4">github.com/Aveek06/Wispr-Hackathon<br>India Runs on Voice · Scaler × Wispr Flow</p>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* The whole video is one function of time: renderFrame(t) draws exactly what is on screen at second t.
+   Beat grid: 120 BPM, one beat = 0.5s. Every cut sits on a beat. */
+
+const $ = (id) => document.getElementById(id);
+try { localStorage.setItem("lang", "en"); } catch (e) { /* the app then asks for a language; setup() sets it */ }
+$("app").src = "/index.html";
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const outCubic = (x) => 1 - Math.pow(1 - x, 3);
+const inOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const outBack = (x) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+
+const T = { hookEnd: 3.0, outro: 20.0, end: 24.0, poster: 22.6 };
+const RING_BURSTS = [[0.0, 0.45], [0.6, 1.05], [1.5, 1.95], [2.1, 2.55]];
+
+const SCAM = { verdict: "scam", scam_type: "kyc_account_block", evidence: ["asks_otp", "urgency"], bank_reminder: false };
+const SAFE = { verdict: "safe", scam_type: null, evidence: [], bank_reminder: true };
+const UNSURE = { verdict: "unsure", scam_type: null, evidence: [], bank_reminder: false };
+const TRANSCRIPT = "Bank se call aaya, OTP maang rahe hain.";
+
+const CAPTIONS = [
+  { a: 3.0, b: 7.0, l1: "Press once.\nSay what happened.", l2: "Hindi, English or Hinglish." },
+  { a: 7.0, b: 11.0, l1: "Hear the answer.", l2: "Shown and spoken, with one thing to do." },
+  { a: 11.0, b: 12.5, l1: "Calm when\nit is safe.", l2: "And a reminder to check with the bank." },
+  { a: 12.5, b: 14.0, l1: "Honest when\nit is not sure.", l2: "It never guesses." },
+  { a: 14.0, b: 17.0, l1: "On WhatsApp?\nUpload a screenshot.", l2: "Checked the same way." },
+  { a: 17.0, b: 20.0, l1: "Already shared\nthe OTP?", l2: "One tap to the 1930 helpline." },
+];
+
+/* what the app inside the phone shows, second by second */
+const SCREENS = [
+  { a: 3.0, b: 4.0, key: "home", apply: (w) => w.eval("show('home')") },
+  { a: 4.0, b: 6.0, key: "listen", apply: (w) => w.eval("show('listen')") },
+  { a: 6.0, b: 7.0, key: "confirm", apply: (w) => w.eval("show('confirm')") },
+  { a: 7.0, b: 11.0, key: "scam1", apply: (w) => w.eval("renderResult(" + JSON.stringify(SCAM) + ")") },
+  { a: 11.0, b: 12.5, key: "safe", apply: (w) => w.eval("renderResult(" + JSON.stringify(SAFE) + ")") },
+  { a: 12.5, b: 14.0, key: "unsure", apply: (w) => w.eval("renderResult(" + JSON.stringify(UNSURE) + ")") },
+  { a: 14.0, b: 15.2, key: "home2", apply: (w) => w.eval("show('home')") },
+  { a: 15.2, b: 16.0, key: "checking", apply: (w) => w.eval("show('checking')") },
+  { a: 16.0, b: 17.0, key: "scam2", apply: (w) => w.eval("renderResult(" + JSON.stringify({ ...SCAM, evidence: ["suspicious_link", "urgency"] }) + ")") },
+  { a: 17.0, b: 17.8, key: "home3", apply: (w) => w.eval("show('home')") },
+  { a: 17.8, b: 18.5, key: "emerg", apply: (w) => w.eval("startEmergency()") },
+  { a: 18.5, b: 20.0, key: "script", apply: (w) => w.eval("emergency.answers = { given: 'otp', when: 'now', bank: 'State Bank of India', utr: '123456789012', scammer: '9876543210' }; showScript()") },
+];
+
+/* where a finger taps: [time, element in the app] */
+const TAPS = [
+  [3.9, "btn-speak"],
+  [14.4, "btn-screenshot"],
+  [17.6, "btn-emergency"],
+  [18.2, "emerg-pick"],
+];
+
+let appWin = null;
+let lastKey = null;
+
+function setup() {
+  appWin = $("app").contentWindow;
+  const doc = appWin.document;
+  const style = doc.createElement("style");
+  style.textContent = "*, *::before, *::after { animation: none !important; transition: none !important; } html { scrollbar-width: none; }";
+  doc.head.appendChild(style);
+  appWin.speakSeq = async () => true;
+  appWin.cancelSpeech = () => {};
+}
+
+function appReady() {
+  try {
+    const w = $("app").contentWindow;
+    return w && w.eval("typeof show === 'function' && typeof state === 'object' && Object.keys(state.content.en).length > 50");
+  } catch (e) { return false; }
+}
+
+function tapCenter(id) {
+  const d = appWin.document;
+  let el = d.getElementById(id);
+  if (id === "emerg-pick") el = d.querySelectorAll("#emerg-options .btn")[0];
+  if (!el) return null;
+  const r = el.getBoundingClientRect();
+  const s = 1.0794872;
+  return { x: 1270 + 14 + (r.left + r.width / 2) * s, y: 70 + 14 + (r.top + r.height / 2) * s };
+}
+
+function colorFor(key) {
+  if (key.startsWith("scam")) return "var(--state-scam)";
+  if (key === "safe") return "var(--state-safe)";
+  if (key === "unsure") return "var(--state-unsure)";
+  return "var(--voice)";
+}
+
+function renderFrame(t) {
+  if (!appWin) setup();
+  const inHook = t < T.hookEnd;
+  const inOutro = t >= T.outro;
+
+  $("hook").style.display = inHook ? "block" : "none";
+  $("outro").style.display = inOutro ? "block" : "none";
+  const showPhone = !inHook && !inOutro;
+  for (const id of ["halo", "caption", "phone"]) $(id).style.display = showPhone ? "block" : "none";
+
+  /* ---------- hook ---------- */
+  if (inHook) {
+    const ringing = RING_BURSTS.some(([a, b]) => t >= a && t < b);
+    $("ring").style.transform = ringing ? "rotate(" + Math.sin(t * 70) * 9 + "deg)" : "rotate(0deg)";
+    const p1 = outCubic(seg(t, 0.1, 0.5)), p2 = outCubic(seg(t, 1.5, 1.9));
+    $("hook1").style.opacity = p1;
+    $("hook1").style.transform = "translateY(" + (1 - p1) * 30 + "px)";
+    $("hook2").style.opacity = p2;
+    $("hook2").style.transform = "translateY(" + (1 - p2) * 30 + "px)";
+    $("caller").style.opacity = seg(t, 0.0, 0.2);
+  }
+
+  /* ---------- outro ---------- */
+  if (inOutro) {
+    const u = t - T.outro;
+    const rise = (id, a) => { const p = outCubic(seg(u, a, a + 0.5)); $(id).style.opacity = p; $(id).style.transform = "translateY(" + (1 - p) * 36 + "px)"; };
+    rise("o1", 0.0); rise("o2", 0.6); rise("o3", 1.4); rise("o4", 2.0);
+    $("o-bar").style.transform = "scaleX(" + outCubic(seg(u, 0.3, 0.9)) + ")";
+  }
+
+  /* ---------- phone scenes ---------- */
+  $("tap").style.opacity = 0;
+  $("sms").style.display = "none";
+  if (showPhone) {
+    const cap = CAPTIONS.find((c) => t >= c.a && t < c.b);
+    if (cap) {
+      const p = outCubic(seg(t, cap.a + 0.05, cap.a + 0.45));
+      $("cap1").textContent = cap.l1; $("cap2").textContent = cap.l2;
+      $("cap1").style.opacity = p; $("cap2").style.opacity = outCubic(seg(t, cap.a + 0.2, cap.a + 0.6));
+      $("cap1").style.transform = "translateY(" + (1 - p) * 40 + "px)";
+      $("cap2").style.transform = "translateY(" + (1 - p) * 40 + "px)";
+    }
+
+    const sc = SCREENS.find((s) => t >= s.a && t < s.b) || SCREENS[SCREENS.length - 1];
+    if (sc.key !== lastKey) { sc.apply(appWin); lastKey = sc.key; }
+    $("halo").style.background = colorFor(sc.key);
+
+    const d = appWin.document;
+    if (sc.key === "listen") {
+      const u = t - sc.a;
+      const level = clamp((0.42 + 0.28 * Math.sin(u * 11.3) + 0.2 * Math.sin(u * 23.1 + 1)) * clamp(u / 0.3));
+      appWin.eval("setLevel(null, document.querySelector('[data-screen=\"listen\"] .level'), " + level + ")");
+    }
+    if (sc.key === "confirm") {
+      const n = Math.floor(TRANSCRIPT.length * outCubic(seg(t, 6.05, 6.85)));
+      d.getElementById("confirm-text").textContent = TRANSCRIPT.slice(0, n);
+    }
+    if (sc.key.startsWith("scam") || sc.key === "safe" || sc.key === "unsure") {
+      const pop = outBack(seg(t, sc.a, sc.a + 0.4));
+      const icon = d.getElementById("result-icon");
+      if (icon) { icon.style.transform = "scale(" + (0.4 + 0.6 * pop) + ")"; icon.style.opacity = clamp(seg(t, sc.a, sc.a + 0.15)); }
+    }
+
+    /* a thump on the phone when a verdict lands */
+    let shake = 0;
+    for (const hit of [7.0, 16.0]) if (t >= hit && t < hit + 0.35) shake = Math.sin((t - hit) * 60) * 10 * (1 - (t - hit) / 0.35);
+    $("phone").style.transform = "translateY(" + shake + "px)";
+
+    /* finger taps */
+    for (const [at, id] of TAPS) {
+      if (t >= at && t < at + 0.4) {
+        const c = tapCenter(id);
+        if (c) {
+          const p = (t - at) / 0.4;
+          $("tap").style.left = c.x + "px"; $("tap").style.top = c.y + "px";
+          $("tap").style.opacity = (1 - p) * 0.55;
+          $("tap").style.transform = "scale(" + (0.4 + p * 0.9) + ")";
+        }
+      }
+    }
+
+    /* the screenshot flies into the phone and gets scanned */
+    if (t >= 14.6 && t < 15.3) {
+      const p = inOutCubic(seg(t, 14.6, 15.2));
+      const s = $("sms");
+      s.style.display = "block";
+      const targetX = 1270 + 14 + 421 / 2 - 320 * 0.62, targetY = 70 + 14 + 330;
+      s.style.left = (300 + (targetX - 300) * p) + "px";
+      s.style.top = (610 + (targetY - 610) * p) + "px";
+      s.style.transformOrigin = "0 0";
+      s.style.transform = "scale(" + (1 - 0.38 * p) + ")";
+      s.style.opacity = t > 15.0 ? clamp(1 - (t - 15.0) / 0.3) : 1;
+      const scan = s.querySelector(".scan");
+      scan.style.opacity = p > 0.5 ? 1 : 0;
+      scan.style.top = ((p - 0.5) * 2 * 100) + "%";
+    }
+  }
+}
+
+window.renderFrame = renderFrame;
+window.__poster = T.poster;
+window.__end = T.end;
+
+const poll = setInterval(async () => {
+  if (!appReady()) return;
+  clearInterval(poll);
+  setup();
+  await Promise.all([document.fonts.ready, appWin.document.fonts.ready]);
+  window.__ready = true;
+}, 100);
+</script>
+</body>
+</html>

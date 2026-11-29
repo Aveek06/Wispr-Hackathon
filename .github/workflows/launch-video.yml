@@ -1,0 +1,42 @@
+name: Launch video
+
+# Runs on branches named video-* (and by hand). Renders the launch video from launch/video.html
+# with headless Chrome and ffmpeg, then attaches the stills and the mp4 to the run.
+on:
+  push:
+    branches: ["video-*"]
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install tools
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg
+          pip install numpy
+          npm install --no-save --no-audit --no-fund puppeteer
+      - name: Soundtrack
+        run: python launch/make_audio.py out/audio.wav
+      - name: Stills for review (every scene and the cuts between them)
+        run: node launch/render.cjs stills out/stills 0.4,1.0,1.8,2.6,2.95,3.2,3.9,5.0,6.5,6.95,7.1,7.4,9.5,10.95,11.4,12.0,12.45,13.0,14.5,14.9,15.6,16.3,17.3,18.1,19.2,19.95,20.5,22.6,23.8
+      - name: Render the video
+        run: node launch/render.cjs video out/brag.mp4 out/audio.wav
+      - name: Check the file, not just the frames
+        run: |
+          ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames,width,height,r_frame_rate,duration -of default=nw=1 out/brag.mp4
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels,duration -of default=nw=1 out/brag.mp4
+          ffmpeg -hide_banner -i out/brag.mp4 -af volumedetect -vn -f null - 2>&1 | grep -E "mean_volume|max_volume"
+          ls -la out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: launch-video
+          path: out
