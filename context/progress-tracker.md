@@ -127,6 +127,26 @@ change.
   Hindi scam SMS, JPEG, benign SMS, prompt-injection image, no-text
   photo): all handled correctly, 6 to 8 s each. Not yet tried from
   a real phone gallery/camera. Not in `eval.py`.
+- UI polish on branch `ui-polish` (2026-11-29, not yet merged to
+  main): found via CI screenshots that the root font-size bug
+  (`html` at 26px) made every rem 1.6x too big (buttons ~117px,
+  every result screen 1500 to 1900px tall). Fixed: root 16px, so
+  buttons are 72px, body 26px, lead 30px. Also added shape-coded
+  verdict symbols, symbol beside headline, buttons pinned to the
+  bottom, bigger Speak button (144px), mic level bar via transform,
+  pressed/disabled states, off-white tokens, balanced headings,
+  Devanagari line heights, mic icon on listening screen. At
+  390x844 every main screen now fits one screen (script card
+  scrolls; 360x640 result scrolls a little). No button under 72px
+  or text under 24px (measured). Hallmark static lint: 1 FAIL left
+  (stamp rule, not applicable) and 1 WARN (two filled buttons on
+  home, intended). unslop audit done (direction: calm, plain,
+  steady; signature = shape-coded verdict symbol).
+- Screenshots: `.github/workflows/screenshots.yml` runs on branches
+  named `ui-*` (and by hand), uses Roboto and Noto Sans Devanagari,
+  and uploads PNGs plus `layout.json` (sizes, scroll, small
+  buttons/text). Branches `ui-before` (baseline) and `ui-polish`.
+  Download with `gh run download <id> --name ui-screenshots`.
 - Eval 2026-11-29 (gemini-3.5-flash-lite, minimal): dev 33/33
   scams caught, 0 called safe, 0/18 false alarms; hidden 22/22,
   0 called safe, 0/12 false alarms, 6/6 ambiguous -> unsure. The
