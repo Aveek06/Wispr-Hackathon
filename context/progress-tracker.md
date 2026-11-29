@@ -1,0 +1,170 @@
+# Progress Tracker
+
+Update this file after every meaningful implementation
+change.
+
+## Current Phase
+
+- Building (user said "start" on 2026-11-29). Units 1 to 5, 7, 8
+  and 9 of the build plan are written locally but NOT committed
+  and NOT yet verified end to end. See Blockers.
+
+## Blockers (2026-11-29)
+
+- GitHub: `gh` token for account Aveek06 is invalid. User must
+  run `gh auth login -h github.com`; then create repo
+  `Wispr-Hackathon`, commit and push.
+- Docker Desktop engine will not start: WSL is not installed
+  (`wsl --status` says so) and the Docker backend never starts.
+  Fix needs admin and a reboot (`wsl --install --no-distribution`,
+  or the Hyper-V backend). `docker compose up` is therefore NOT
+  yet verified. Fallback idea: verify in CI after pushing.
+- Frontend JS: syntax-checked OK with a portable Node 22 (user
+  approved the download; kept in the session scratchpad, not in
+  the repo). Pure logic (template fill, amount and digit parsing,
+  UPI normalisation) tested under Node: all correct. The UI has
+  still never been run in a real browser.
+- CI: `.github/workflows/ci.yml` written (pytest, node --check,
+  and `docker compose up --build` with no .env, then curl checks).
+  It cannot run until the repo is pushed, which needs `gh` login.
+- Wispr Flow key not yet provided; the voice path is untested and
+  the Flow WebSocket packet format (raw PCM vs WAV) is ambiguous
+  in the docs (`?flowwav=1` toggles WAV).
+- Gemini key not yet provided; `eval.py` and the live check are
+  not yet run.
+
+## Current Goal
+
+- Build plan written (`context/specs/00-build-plan.md`, 11
+  units). Waiting for the user's go-ahead to start unit 1.
+  Submission deadline: 30 Nov 2026, 11:59 pm, one submission.
+
+## Completed
+
+- Six context files and `CLAUDE.md` scaffolded from the
+  Six-File Context templates and filled in from the ScamChecker
+  idea and the user's build prompt
+- Hallmark design skill installed project-locally at
+  `.claude/skills/hallmark` (use for visual polish only)
+- Drafted `backend/scam_patterns.json`: 15 scam types x 3
+  phrases (English, Hinglish, Hindi). DRAFT for team review.
+- Drafted `tests/cases.csv`: 100 cases (60 dev, 40 hidden;
+  English 43, Hinglish 35, Hindi 22; scam 55, unsure 15, safe
+  30). DRAFT for team review.
+- Drafted `content/en.json` and `content/hi.json`: 91 matching
+  keys; every Hindi line has `reviewed: false`. No mp3s yet
+  (`content/audio/` is empty).
+- Round 2 requirements received and recorded (architecture.md
+  "Deployment and Submission Requirements", workflow rules
+  "Submission Gate"); added `key_not_set_flow` and
+  `key_not_set_llm` content lines (93 keys each now)
+- `context/specs/00-build-plan.md` drafted
+- Backend (`backend/`: config, rules, llm adapter, check, flow
+  token, main), `eval.py`, Dockerfile, docker-compose.yml,
+  `.env.example`, frontend PWA (`frontend/`), and 37 passing
+  pytest tests (`tests/`). Verified locally by running uvicorn
+  with no keys: `/` shows the main screen, all static files 200,
+  `/api/flow-token` returns 503 key_not_set_flow, `/api/check`
+  returns key_not_set_llm.
+- Deviations: audio path is `content/audio/<lang>/<ID>.mp3`
+  (Hindi and English share IDs); added a language-switch button
+  on home; a spoken link/number still shows a scam verdict if the
+  model says scam, otherwise returns the "paste the message" error.
+- Validated: JSON parses, key sets match, 15 patterns x 3 phrases,
+  100 unique case IDs, all case scam types exist in patterns,
+  every scam type has an `action_*` line.
+
+## In Progress
+
+- None yet.
+
+## Next Up
+
+- User reviews the drafted files (esp. Hindi lines and the
+  hidden test cases)
+- Write `context/specs/00-build-plan.md`
+- Then units, roughly: backend skeleton + rules; Gemini adapter +
+  post-processing; eval harness (`eval.py`); frontend shell (S1,
+  language choice); voice path (Flow token, mic, S2 to S4);
+  failure paths; emergency flow (S6); Dockerfile + Render deploy;
+  Hallmark polish; video, deck, live link
+
+## Open Questions
+
+- Wispr Flow API: user has credentials and will provide them
+  later. Need API docs/endpoints for the WebSocket and the
+  client-token flow.
+- Gemini: user has an API key. Which Gemini model ID to use
+  (set via `LLM_MODEL`)? Confirm JSON-mode output works on it.
+- Mp3 recording for fixed lines: who records, in which voice?
+  Until then everything falls back to browser TTS. Hindi voice
+  quality depends on the user's Android voices.
+- Native-speaker review of every Hindi line (`reviewed: false`),
+  the Hindi/Hinglish test cases, and the scam phrases.
+- Hindi is only 22 of 100 test cases; add more Hindi/regional
+  accent cases if time allows.
+- Test-case labels are judgment calls. Metric definitions to
+  confirm for `eval.py`: "scam caught" = scam case returned as
+  `scam` (or `unsure`, reported separately); "scam called safe"
+  = scam case returned `safe` (must be 0); "false alarm" = safe
+  case returned `scam`. Real OTP notifications (D50, H37) are
+  labeled safe but `unsure` is acceptable because the OTP keyword
+  is flagged.
+- Judging criteria for Round 2 are still unknown (the build
+  requirements say nothing on scoring). Paste "How builds are
+  evaluated" if available.
+- Which track the project is submitted under.
+- Source for the 12.7 lakh complaints figure (verify).
+- GitHub: which account and repo name for the public repo
+  (`gh` CLI is installed; is it logged in)? Needed for Render too.
+- Render live link is optional (small bonus). Free tier sleeps
+  when idle; decide whether to bother after the core submission
+  is done.
+- Resolved: Docker template is not needed; the requirement is a
+  `docker-compose.yml` that starts the app with one command and
+  no keys. Round 2 cutoff is 30 Nov 2026, 11:59 pm, one
+  submission only.
+
+Risks to watch:
+- Flow WebSocket needs 16 kHz mono PCM resampling from the mic
+  (AudioWorklet); needs HTTPS and a real phone test.
+- The model call must finish within 10 s including cold start.
+- Very tight timeline (build window 27-30 Nov).
+
+## Architecture Decisions
+
+- Frontend is a PWA, backend FastAPI (from the user's prompt).
+- No Docker template available: propose one Docker image where
+  FastAPI serves the static PWA and the API; plain HTML/CSS/JS,
+  no frontend build step; deployed to Render (user's choice).
+- LLM: Gemini behind a single adapter, config via env.
+- AI only classifies; all user-facing words come from
+  `content/en.json` and `content/hi.json`.
+- Hallmark is used for visual polish only; the spec's colours,
+  24 px text and 72 px buttons win.
+- Nothing stored; secrets server-side.
+
+## Session Notes
+
+- Templates came from `Downloads\Six_File_Context`. Per-unit
+  specs go in `context/specs/`.
+- The user asked that all context files be kept updated as the
+  project progresses, and said not to start building until they
+  give the go-ahead (drafting data files was explicitly asked).
+- Hackathon: "India Runs on Voice", Scaler x Wispr Flow
+  (https://hackos.scaler.com/wispr), 5 Nov to 13 Dec 2026.
+  Tracks: civic services, healthcare, education, small
+  business, everyday access. Solo or team up to 3.
+- Rounds: R1 closed; R2 online build 27-30 Nov (public page said
+  "Submit your build" 29 Nov, shortlist 2 Dec); R3 on-campus
+  finale 13 Dec. Plan for the earliest plausible cutoff.
+- Round 2 deliverables (confirmed by the user's paste): (1)
+  public GitHub repo with docker-compose.yml, starts with no
+  keys, ~300+ lines of own code; (2) YouTube demo, 3 min max,
+  public or unlisted; (3) PDF deck with key points as text;
+  (4) optional live link (small bonus). A working prototype is
+  enough; the full build happens at the finale.
+- Local tools present: Docker 29.7, Python 3.13, git, gh. Node
+  is not installed. The project folder is not yet a git repo.
+- Discord: https://discord.gg/ppB3sFzDBV; support:
+  wispr.support@scaler.com.

@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Backend tests
+        run: python -m pytest -q
+      - name: Frontend syntax check
+        run: |
+          node --check frontend/app.js
+          node --check frontend/pcm-worklet.js
+          node --check frontend/sw.js
+
+  docker-compose-starts-without-keys:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm there is no .env file
+        run: test ! -f .env
+      - name: Start the app with one command
+        run: docker compose up --build -d
+      - name: Wait for the app and check the main screen
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:3000/api/health > /dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://localhost:3000/ | tee /tmp/index.html | grep -q 'data-screen="home"'
+          ! grep -qi "uvicorn\|fastapi\|not found" /tmp/index.html
+          curl -fsS http://localhost:3000/content/en.json > /dev/null
+          curl -fsS http://localhost:3000/content/hi.json > /dev/null
+          curl -fsS http://localhost:3000/app.js > /dev/null
+      - name: Features that need keys show "key not set"
+        run: |
+          code=$(curl -s -o /tmp/flow.json -w '%{http_code}' -X POST http://localhost:3000/api/flow-token)
+          test "$code" = "503"
+          grep -q key_not_set_flow /tmp/flow.json
+          curl -fsS -X POST http://localhost:3000/api/check \
+            -H 'Content-Type: application/json' \
+            -d '{"text":"someone asked for my OTP","input_type":"spoken"}' | tee /tmp/check.json
+          grep -q key_not_set_llm /tmp/check.json
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs
+      - name: Stop
+        if: always()
+        run: docker compose down

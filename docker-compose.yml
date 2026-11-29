@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # All optional. The app starts and shows its main screen with none of them.
+      FLOW_API_KEY: ${FLOW_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      LLM_MODEL: ${LLM_MODEL:-gemini-2.5-flash}
+      LLM_THINKING_BUDGET: ${LLM_THINKING_BUDGET:-}
+      SAFE_VERDICT_ENABLED: ${SAFE_VERDICT_ENABLED:-true}
+    restart: unless-stopped

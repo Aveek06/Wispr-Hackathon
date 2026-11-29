@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "status": "DRAFT written by Claude for team review. Edit freely; the team owns these phrases.",
+  "types": [
+    {
+      "id": "kyc_account_block",
+      "description": "Caller or SMS claims the bank account, card, wallet or Aadhaar/PAN link will be blocked or frozen unless KYC is updated now, then asks for details, a link click or an OTP.",
+      "phrases": [
+        "Your bank account will be blocked today. Update your KYC now and share the code sent to your phone.",
+        "Aapka account aaj band ho jayega, KYC update karne ke liye SMS wala code bataiye.",
+        "आपका खाता आज बंद हो जाएगा, केवाईसी अपडेट करने के लिए फ़ोन पर आया कोड बताइए।"
+      ]
+    },
+    {
+      "id": "otp_card_upgrade",
+      "description": "Caller offers a credit card limit increase, reward points, cashback or free upgrade and asks for card number, CVV, PIN or OTP.",
+      "phrases": [
+        "We are increasing your credit card limit. Please tell me the OTP and the three digits on the back of the card.",
+        "Card ke reward points expire ho rahe hain, redeem karne ke liye OTP aur CVV bataiye.",
+        "आपके कार्ड की लिमिट बढ़ाई जा रही है, ओटीपी और कार्ड के पीछे का नंबर बताइए।"
+      ]
+    },
+    {
+      "id": "digital_arrest",
+      "description": "Caller poses as police, CBI, customs, TRAI or a court officer, says the person is under 'digital arrest' or linked to a crime, demands secrecy, stays on video call, and asks for money to a 'safe account'.",
+      "phrases": [
+        "You are under digital arrest. Stay on the video call and do not tell anyone.",
+        "Aapke Aadhaar se crime hua hai, CBI officer bol raha hoon, camera on rakhiye aur kisi ko mat batana.",
+        "आप डिजिटल अरेस्ट में हैं, वीडियो कॉल पर बने रहिए और किसी को मत बताइए।"
+      ]
+    },
+    {
+      "id": "courier_parcel",
+      "description": "Call or message says a parcel in the person's name is held at customs or contains drugs or illegal items, and asks for a fee, to press a key, or to connect to an officer.",
+      "phrases": [
+        "A parcel in your name has drugs in it. Press 9 to talk to the customs officer.",
+        "Aapke naam ka parcel customs me ruka hai, clearance fee bhejiye.",
+        "आपके नाम का पार्सल कस्टम में रुका है, छुड़ाने के लिए फ़ीस भेजिए।"
+      ]
+    },
+    {
+      "id": "remote_access_app",
+      "description": "Caller asks the person to install a screen-sharing or remote-access app (AnyDesk, TeamViewer, QuickSupport) to fix a problem or give a refund, and asks for the app's code or ID.",
+      "phrases": [
+        "Please download AnyDesk and tell me the nine digit code so I can fix your problem.",
+        "Refund ke liye TeamViewer download karke ID aur password bataiye.",
+        "आपकी समस्या ठीक करने के लिए एनीडेस्क डाउनलोड करके कोड बताइए।"
+      ]
+    },
+    {
+      "id": "upi_collect_request",
+      "description": "Stranger says money was sent by mistake or a refund is coming, then sends a UPI collect request or asks the person to enter their UPI PIN to 'receive' money.",
+      "phrases": [
+        "I sent money to you by mistake. Approve the request and enter your UPI PIN.",
+        "Galti se paisa aa gaya, request bheji hai, PIN daalke approve kar do.",
+        "ग़लती से पैसे चले गए, रिक्वेस्ट भेजी है, पिन डालकर मंज़ूर कीजिए।"
+      ]
+    },
+    {
+      "id": "electricity_disconnect",
+      "description": "Message or call says the electricity bill is unpaid and power will be cut tonight, and asks to call a number, click a link or install an app.",
+      "phrases": [
+        "Your electricity will be cut tonight at 9:30 pm. Call this number now.",
+        "Bijli ka bill pending hai, aaj raat connection kat jayega, abhi is number par call karo.",
+        "बिजली का बिल जमा नहीं हुआ, आज रात कनेक्शन कट जाएगा, इस नंबर पर तुरंत बात कीजिए।"
+      ]
+    },
+    {
+      "id": "lottery_prize",
+      "description": "Message or call says the person won a lottery, lucky draw or prize (KBC, Jio, WhatsApp) and must first pay a fee, tax, GST or processing charge.",
+      "phrases": [
+        "Congratulations, you won 25 lakh rupees. Pay 15000 rupees processing fee to claim it.",
+        "Aapki lottery lagi hai, inaam lene ke liye pehle tax ke paise bhejiye.",
+        "बधाई हो, आपकी लॉटरी लगी है, इनाम पाने के लिए पहले फ़ीस जमा कीजिए।"
+      ]
+    },
+    {
+      "id": "job_task_scam",
+      "description": "Online job or work-from-home offer paying for simple tasks (like videos, rate hotels), which later asks the person to deposit money to unlock more tasks or withdraw earnings.",
+      "phrases": [
+        "Earn 3000 rupees a day by liking videos. Deposit 10000 rupees to unlock the next task.",
+        "Ghar baithe kaam, pehle thoda paisa lagao, commission turant milega.",
+        "घर बैठे कमाइए, टास्क पूरा करने के लिए पहले पैसे जमा कीजिए।"
+      ]
+    },
+    {
+      "id": "investment_trading",
+      "description": "Stock tips, crypto or trading app offered through WhatsApp/Telegram groups with guaranteed or doubled returns, asking the person to deposit money into an app or account.",
+      "phrases": [
+        "Put in 50000 rupees today and get guaranteed 30 percent profit every month.",
+        "Share market tips group me judo, paisa teen mahine me double, app me paise daalo.",
+        "इस ऐप में पैसे लगाइए, पक्का मुनाफ़ा मिलेगा, पैसा दोगुना हो जाएगा।"
+      ]
+    },
+    {
+      "id": "relative_in_trouble",
+      "description": "Caller pretends to be a grandchild, son or relative, or a policeman holding them, says they had an accident or are arrested, begs for secrecy and asks for money immediately.",
+      "phrases": [
+        "Grandma, I had an accident. Please send money right now and do not tell Papa.",
+        "Beta musibat me hai, police ne pakda hai, abhi paise bhejo, kisi ko mat batana.",
+        "दादी, मैं मुसीबत में हूँ, अभी पैसे भेज दीजिए और किसी को मत बताइए।"
+      ]
+    },
+    {
+      "id": "sim_block_telecom",
+      "description": "Call claims to be from TRAI, telecom or police saying the mobile number or SIM will be disconnected or the person's Aadhaar is linked to illegal numbers, and asks for Aadhaar details or to press a key.",
+      "phrases": [
+        "TRAI is calling. Your mobile number will be disconnected in two hours. Press 1 to talk to an officer.",
+        "Aapke Aadhaar se kai SIM juday hain, number band hoga, Aadhaar number aur OTP bataiye.",
+        "आपका मोबाइल नंबर दो घंटे में बंद हो जाएगा, आधार नंबर बताइए।"
+      ]
+    },
+    {
+      "id": "refund_scam",
+      "description": "Message or call about an income tax, pension, insurance or electricity refund that asks the person to click a link and enter card, bank or UPI PIN details to receive it.",
+      "phrases": [
+        "You have a refund of 18540 rupees. Click the link and enter your card details to receive it.",
+        "Aapka refund pending hai, link khol kar bank detail bhariye.",
+        "आपका रिफ़ंड आया है, लिंक खोलकर अपना कार्ड नंबर और पिन भरिए।"
+      ]
+    },
+    {
+      "id": "fake_customer_care",
+      "description": "Person called a customer-care number found through a web search, or is called by a fake helpline, and is asked to pay a small amount through a link, install an app or share card or OTP details.",
+      "phrases": [
+        "To cancel your card, I will send a link. Pay 5 rupees to verify and read out the OTP.",
+        "Customer care number Google se mila, unhone ek app download karne ko bola.",
+        "कस्टमर केयर वाले ने कहा कि ऐप डाउनलोड कीजिए और कार्ड का नंबर बताइए।"
+      ]
+    },
+    {
+      "id": "marketplace_qr",
+      "description": "Buyer or seller on OLX, Facebook Marketplace or similar asks the person to scan a QR code, enter a UPI PIN or pay a token amount in order to 'receive' money for an item.",
+      "phrases": [
+        "I will pay you in advance. Scan this QR code and enter your PIN to receive the money.",
+        "OLX par buyer bola pehle token bhejta hoon, QR scan karo aur PIN daalo.",
+        "ओएलएक्स पर खरीदार ने कहा, क्यूआर कोड स्कैन करो और पिन डालो, पैसा आ जाएगा।"
+      ]
+    }
+  ]
+}
