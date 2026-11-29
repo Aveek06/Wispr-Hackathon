@@ -170,7 +170,7 @@ function renderFrame(t) {
   $("hook").style.display = inHook ? "block" : "none";
   $("outro").style.display = inOutro ? "block" : "none";
   const showPhone = !inHook && !inOutro;
-  for (const id of ["halo", "caption", "phone"]) $(id).style.display = showPhone ? "block" : "none";
+  for (const id of ["halo", "caption", "phone"]) $(id).style.display = showPhone ? (id === "caption" ? "flex" : "block") : "none";
 
   /* ---------- hook ---------- */
   if (inHook) {
