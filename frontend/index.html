@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1565C0">
-  <meta name="description" content="Speak and hear if a call or message is a scam.">
+  <meta name="theme-color" content="#F6F2E9">
+  <meta name="description" content="Speak, and hear if it is a scam.">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/khula-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <title>ScamChecker</title>
 </head>
@@ -14,46 +15,63 @@
   <div id="banner" class="banner" role="status" hidden></div>
 
   <main>
-    <section data-screen="lang" class="screen" hidden>
-      <h1 id="lang-title-hi"></h1>
-      <h1 id="lang-title-en"></h1>
-      <button id="btn-lang-hi" class="btn btn-speak" type="button"></button>
-      <button id="btn-lang-en" class="btn btn-speak" type="button"></button>
-    </section>
-
-    <section data-screen="home" class="screen" hidden>
-      <p id="home-prompt" class="lead"></p>
-      <button id="btn-speak" class="btn btn-speak btn-xl" type="button">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-        <span data-i18n="home_speak"></span>
-      </button>
-      <button id="btn-emergency" class="btn btn-emergency" type="button" data-i18n="home_emergency"></button>
-      <button id="btn-paste" class="link-btn" type="button" data-i18n="home_paste"></button>
-      <button id="btn-screenshot" class="link-btn" type="button" data-i18n="home_screenshot"></button>
-      <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
-      <button id="btn-switch-lang" class="link-btn" type="button"></button>
-    </section>
-
-    <section data-screen="listen" class="screen" hidden>
-      <div class="listen-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    <section data-screen="lang" class="screen screen-lang" hidden>
+      <div class="lang-titles">
+        <h1 id="lang-title-hi"></h1>
+        <h1 id="lang-title-en"></h1>
       </div>
-      <p id="listen-title" class="lead" data-i18n="listening_title"></p>
-      <div class="level" aria-hidden="true"><div id="level-fill" class="level-fill"></div></div>
-      <button id="btn-stop" class="btn btn-emergency" type="button" data-i18n="btn_stop"></button>
+      <button id="btn-lang-hi" class="btn btn-lang" type="button"></button>
+      <button id="btn-lang-en" class="btn btn-lang" type="button"></button>
     </section>
 
-    <section data-screen="confirm" class="screen" hidden>
+    <section data-screen="home" class="screen screen-home" hidden>
+      <div class="home-top">
+        <p class="wordmark" data-i18n="app_name"></p>
+        <button id="btn-switch-lang" class="btn btn-chip" type="button"></button>
+      </div>
+      <p id="home-prompt" class="lead"></p>
+      <div class="mic-stage">
+        <button id="btn-speak" class="mic-btn" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          <span data-i18n="home_speak"></span>
+        </button>
+      </div>
+      <div class="home-bottom">
+        <button id="btn-emergency" class="btn btn-alarm" type="button" data-i18n="home_emergency"></button>
+        <div class="pair">
+          <button id="btn-paste" class="btn btn-quiet" type="button" data-i18n="home_paste"></button>
+          <button id="btn-screenshot" class="btn btn-quiet" type="button" data-i18n="home_screenshot"></button>
+        </div>
+        <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+      </div>
+    </section>
+
+    <section data-screen="listen" class="screen screen-listen" hidden>
+      <div class="listen-stage">
+        <div class="level ring" aria-hidden="true">
+          <div id="level-fill" class="level-fill"></div>
+          <div class="mic-core">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          </div>
+        </div>
+        <p id="listen-title" class="lead centered" data-i18n="listening_title"></p>
+      </div>
+      <button id="btn-stop" class="btn btn-alarm" type="button" data-i18n="btn_stop"></button>
+    </section>
+
+    <section data-screen="confirm" class="screen screen-confirm" hidden>
       <p class="muted" data-i18n="confirm_prefix"></p>
-      <p id="confirm-text" class="transcript"></p>
+      <blockquote id="confirm-text" class="quote"></blockquote>
       <p id="confirm-question" class="lead" data-i18n="confirm_question"></p>
-      <button id="btn-confirm-yes" class="btn btn-speak" type="button" data-i18n="btn_yes"></button>
-      <button id="btn-confirm-again" class="btn btn-plain" type="button" data-i18n="btn_say_again"></button>
+      <div class="stack">
+        <button id="btn-confirm-yes" class="btn" type="button" data-i18n="btn_yes"></button>
+        <button id="btn-confirm-again" class="btn btn-quiet" type="button" data-i18n="btn_say_again"></button>
+      </div>
     </section>
 
-    <section data-screen="checking" class="screen" hidden>
-      <p id="checking-text" class="lead" data-i18n="check_loading"></p>
+    <section data-screen="checking" class="screen screen-checking" role="status" aria-busy="true" hidden>
       <div class="spinner" aria-hidden="true"></div>
+      <p id="checking-text" class="lead centered" data-i18n="check_loading"></p>
     </section>
 
     <section data-screen="result" class="screen screen-result" hidden>
@@ -62,65 +80,81 @@
         <h1 id="result-headline" class="headline"></h1>
       </div>
       <ul id="result-reasons" class="reasons"></ul>
-      <p id="result-action" class="action"></p>
-      <p id="result-reminder" class="action"></p>
+      <div class="action-card">
+        <p id="result-action" class="action"></p>
+        <p id="result-reminder" class="action"></p>
+      </div>
       <div class="result-buttons">
         <button id="btn-result-again" class="btn btn-onverdict" type="button" data-i18n="btn_say_again"></button>
         <button id="btn-result-slower" class="btn btn-onverdict" type="button" data-i18n="btn_slower"></button>
-        <button id="btn-result-another" class="btn btn-onverdict" type="button" data-i18n="btn_check_another"></button>
+        <button id="btn-result-another" class="btn btn-onverdict-solid" type="button" data-i18n="btn_check_another"></button>
         <button id="btn-result-family" class="btn btn-onverdict" type="button" data-i18n="btn_tell_family" hidden></button>
       </div>
     </section>
 
-    <section data-screen="error" class="screen" hidden>
-      <p id="error-text" class="lead"></p>
-      <button id="btn-error-another" class="btn btn-speak" type="button" data-i18n="btn_check_another"></button>
-      <button id="btn-error-paste" class="btn btn-plain" type="button" data-i18n="home_paste"></button>
+    <section data-screen="error" class="screen screen-error" hidden>
+      <div class="notice">
+        <p id="error-text" class="lead"></p>
+      </div>
+      <div class="stack">
+        <button id="btn-error-another" class="btn" type="button" data-i18n="btn_check_another"></button>
+        <button id="btn-error-paste" class="btn btn-quiet" type="button" data-i18n="home_paste"></button>
+      </div>
     </section>
 
-    <section data-screen="text" class="screen" hidden>
+    <section data-screen="text" class="screen screen-text" hidden>
       <p id="text-prompt" class="lead" data-i18n="textbox_prompt"></p>
       <textarea id="text-input" class="field" rows="6" data-i18n-placeholder="textbox_placeholder"></textarea>
-      <button id="btn-text-check" class="btn btn-speak" type="button" data-i18n="btn_check"></button>
-      <button id="btn-text-back" class="link-btn" type="button" data-i18n="btn_check_another"></button>
+      <div class="stack">
+        <button id="btn-text-check" class="btn" type="button" data-i18n="btn_check"></button>
+        <button id="btn-text-back" class="btn btn-quiet" type="button" data-i18n="btn_check_another"></button>
+      </div>
     </section>
 
-    <section data-screen="triage" class="screen" hidden>
+    <section data-screen="triage" class="screen screen-triage" hidden>
       <p id="triage-question" class="lead" data-i18n="triage_question"></p>
-      <button class="btn btn-speak" type="button" data-triage="money" data-i18n="triage_money"></button>
-      <button class="btn btn-speak" type="button" data-triage="otp" data-i18n="triage_otp"></button>
-      <button class="btn btn-speak" type="button" data-triage="link_app" data-i18n="triage_link_app"></button>
+      <div class="stack">
+        <button class="btn" type="button" data-triage="money" data-i18n="triage_money"></button>
+        <button class="btn" type="button" data-triage="otp" data-i18n="triage_otp"></button>
+        <button class="btn" type="button" data-triage="link_app" data-i18n="triage_link_app"></button>
+      </div>
     </section>
 
-    <section data-screen="emerg" class="screen" hidden>
+    <section data-screen="emerg" class="screen screen-emerg" hidden>
+      <div class="steps-head">
+        <p id="emerg-step-label" class="muted"></p>
+        <div id="emerg-steps" class="steps" aria-hidden="true"></div>
+      </div>
       <p id="emerg-question" class="lead"></p>
       <div id="emerg-options" class="stack"></div>
       <div id="emerg-answer" class="stack" hidden>
-        <button id="btn-emerg-speak" class="btn btn-speak" type="button">
+        <button id="btn-emerg-speak" class="btn" type="button">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
           <span data-i18n="home_speak"></span>
         </button>
-        <div id="emerg-level-wrap" class="level" hidden aria-hidden="true"><div id="emerg-level" class="level-fill"></div></div>
+        <div id="emerg-level-wrap" class="level bar" hidden aria-hidden="true"><div id="emerg-level" class="level-fill"></div></div>
         <input id="emerg-input" class="field" type="text" autocomplete="off" inputmode="text">
       </div>
       <div id="emerg-confirm" class="stack" hidden>
-        <button id="btn-emerg-yes" class="btn btn-speak" type="button" data-i18n="btn_yes"></button>
-        <button id="btn-emerg-no" class="btn btn-plain" type="button" data-i18n="btn_say_again"></button>
+        <button id="btn-emerg-yes" class="btn" type="button" data-i18n="btn_yes"></button>
+        <button id="btn-emerg-no" class="btn btn-quiet" type="button" data-i18n="btn_say_again"></button>
       </div>
       <div id="emerg-nav" class="stack">
-        <button id="btn-emerg-next" class="btn btn-speak" type="button" data-i18n="btn_next"></button>
-        <button id="btn-emerg-skip" class="btn btn-plain" type="button" data-i18n="btn_skip"></button>
+        <button id="btn-emerg-next" class="btn" type="button" data-i18n="btn_next"></button>
+        <button id="btn-emerg-skip" class="btn btn-quiet" type="button" data-i18n="btn_skip"></button>
       </div>
     </section>
 
-    <section data-screen="script" class="screen" hidden>
+    <section data-screen="script" class="screen screen-script" hidden>
       <p id="script-title" class="lead" data-i18n="script_title"></p>
-      <div id="script-card" class="card"></div>
+      <div id="script-card" class="note"></div>
       <p id="script-note" class="muted" data-i18n="emergency_note"></p>
-      <a id="btn-call" class="btn btn-emergency" href="tel:1930" data-i18n="btn_call_1930"></a>
-      <button id="btn-script-read" class="btn btn-speak" type="button" data-i18n="btn_read_it"></button>
-      <button id="btn-script-family" class="btn btn-plain" type="button" data-i18n="btn_send_family"></button>
-      <button id="btn-script-home" class="link-btn" type="button" data-i18n="btn_check_another"></button>
+      <div class="stack">
+        <a id="btn-call" class="btn btn-alarm" href="tel:1930" data-i18n="btn_call_1930"></a>
+        <button id="btn-script-read" class="btn" type="button" data-i18n="btn_read_it"></button>
+        <button id="btn-script-family" class="btn btn-quiet" type="button" data-i18n="btn_send_family"></button>
+        <button id="btn-script-home" class="btn btn-quiet" type="button" data-i18n="btn_check_another"></button>
+      </div>
     </section>
   </main>
 

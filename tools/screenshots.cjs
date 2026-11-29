@@ -39,7 +39,7 @@ const SAFE = { verdict: "safe", scam_type: null, evidence: [], bank_reminder: tr
         viewport: [innerWidth, innerHeight],
         pageHeight: document.documentElement.scrollHeight,
         needsScroll: document.documentElement.scrollHeight > innerHeight + 2,
-        smallButtons: controls.filter((c) => c.h < 72 && !/^(btn-switch-lang|btn-paste|btn-screenshot|btn-text-back|btn-script-home)$/.test(c.id)).map((c) => `${c.id}:${c.h}px`),
+        smallButtons: controls.filter((c) => c.h < 72).map((c) => `${c.id}:${c.h}px`),
         smallText: [...new Set(texts.filter((t) => t < 24))],
         robotoLoaded: document.fonts.check("26px Roboto"),
         controls,
@@ -53,7 +53,6 @@ const SAFE = { verdict: "safe", scam_type: null, evidence: [], bank_reminder: tr
   await page.goto(base, { waitUntil: "networkidle0" });
   await run(() => { try { localStorage.clear(); } catch (e) { /* ignore */ } });
   await page.reload({ waitUntil: "networkidle0" });
-  await styleOverride();
   await snap("01-lang");
 
   await run(() => { setLang("en"); goHome(); });
@@ -63,6 +62,8 @@ const SAFE = { verdict: "safe", scam_type: null, evidence: [], bank_reminder: tr
 
   await run(() => { setLang("en"); show("listen"); setLevel(document.getElementById("level-fill"), document.querySelector('[data-screen="listen"] .level'), 0.55); });
   await snap("04-listen");
+  await run(() => { startEmergency(); renderStep(2); });
+  await snap("04b-emerg-amount");
   await run(() => { document.getElementById("confirm-text").textContent = "Bank se call aaya tha, bol rahe hain mera account band ho jayega, SMS wala code maanga."; show("confirm"); });
   await snap("05-confirm");
   await run(() => showTriage());

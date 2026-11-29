@@ -1,4 +1,6 @@
 {
+  "app_name": { "text": "ScamChecker" },
+  "step_of": { "text": "Question {n} of {total}" },
   "lang_hi": { "text": "हिन्दी" },
   "lang_en": { "text": "English" },
   "first_launch_title": { "text": "Choose your language" },

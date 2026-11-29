@@ -79,6 +79,7 @@ function setLang(lang) {
 
 function show(name) {
   document.querySelectorAll("[data-screen]").forEach((s) => { s.hidden = s.dataset.screen !== name; });
+  document.body.dataset.screen = name;
   window.scrollTo(0, 0);
 }
 
@@ -500,10 +501,11 @@ async function captureTranscript(onLevel) {
 
 /* ---------- S2 listening, S3 confirm, S5 triage ---------- */
 
+/* The wrapper carries --level (0 to 1); the stylesheet turns it into a growing ring or a filling bar. */
 function setLevel(fillEl, wrapEl, value) {
   if (value === null) { wrapEl.classList.add("indeterminate"); return; }
   wrapEl.classList.remove("indeterminate");
-  fillEl.style.transform = `scaleX(${Math.max(0.04, Math.min(1, value))})`;
+  wrapEl.style.setProperty("--level", String(Math.max(0, Math.min(1, value))));
 }
 
 async function startListening() {
@@ -750,6 +752,8 @@ function renderStep(index, withIntro = false) {
   const step = EMERGENCY_STEPS[index];
   const question = line(step.q);
   setText($("emerg-question"), question);
+  $("emerg-step-label").textContent = t("step_of", { n: index + 1, total: EMERGENCY_STEPS.length });
+  $("emerg-steps").replaceChildren(...EMERGENCY_STEPS.map((_, i) => Object.assign(document.createElement("span"), { className: i <= index ? "done" : "" })));
   $("emerg-input").value = "";
   $("emerg-level-wrap").hidden = true;
   resetEmergencySpeakButton();
@@ -760,14 +764,14 @@ function renderStep(index, withIntro = false) {
     holder.replaceChildren(...step.options.map(([value, id]) => {
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "btn btn-speak";
+      button.className = "btn";
       button.textContent = t(id);
       button.addEventListener("click", () => { emergency.answers[step.key] = value; renderStep(index + 1); });
       return button;
     }));
     const skip = document.createElement("button");
     skip.type = "button";
-    skip.className = "btn btn-plain";
+    skip.className = "btn btn-quiet";
     skip.textContent = t("btn_skip");
     skip.addEventListener("click", () => renderStep(index + 1));
     holder.appendChild(skip);

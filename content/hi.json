@@ -1,4 +1,6 @@
 {
+  "app_name": { "text": "ScamChecker", "reviewed": false },
+  "step_of": { "text": "सवाल {n} / {total}", "reviewed": false },
   "lang_hi": { "text": "हिन्दी", "reviewed": false },
   "lang_en": { "text": "English", "reviewed": false },
   "first_launch_title": { "text": "अपनी भाषा चुनिए", "reviewed": false },
