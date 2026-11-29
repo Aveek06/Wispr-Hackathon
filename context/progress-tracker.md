@@ -105,9 +105,28 @@ change.
 
 ## Open Questions
 
-- Wispr Flow API: user has credentials and will provide them
-  later. Need API docs/endpoints for the WebSocket and the
-  client-token flow.
+- Wispr Flow API: user does NOT have an API key (2026-11-29).
+  Flow API access is by approval (platform.wisprflow.ai or
+  enterprise@wisprflow.ai). Decision: browser speech recognition
+  is the main speech path for the demo; the Flow code stays and
+  turns on when `FLOW_API_KEY` is set. Do not claim the app calls
+  the Flow API unless a key is obtained and tested. Flow is still
+  used as the hands-free dev tool (hackathon requirement). Ask
+  Scaler support/Discord about API access.
+- Gemini key: provided 2026-11-29 and stored only in the local
+  gitignored `.env` (the key also appeared in chat; suggest
+  rotating it after the hackathon). `gemini-2.5-flash` is retired
+  for new keys; default is now `gemini-3.5-flash-lite` with
+  `LLM_THINKING_LEVEL=minimal` (about 2 to 3 s per check).
+  Gemini 3.5 flash with default thinking timed out; the service
+  also gives temporary 503/429 under load.
+- Eval 2026-11-29 (gemini-3.5-flash-lite, minimal): dev 33/33
+  scams caught, 0 called safe, 0/18 false alarms; hidden 22/22,
+  0 called safe, 0/12 false alarms, 6/6 ambiguous -> unsure. The
+  prompt's "safe" rule was tightened using dev only (D34/D35 were
+  called safe); hidden was run once after that, no tuning on it.
+  `eval.py` now runs one call at a time with retries (parallel
+  calls caused rate-limit errors).
 - Gemini: user has an API key. Which Gemini model ID to use
   (set via `LLM_MODEL`)? Confirm JSON-mode output works on it.
 - Mp3 recording for fixed lines: who records, in which voice?

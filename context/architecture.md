@@ -8,7 +8,7 @@
 | Backend        | FastAPI (Python)                                   | `/api/flow-token`, `/api/check`, rules, model adapter      |
 | Speech to text | Wispr Flow WebSocket API                           | Mono 16 kHz 16-bit PCM in equal 1 s chunks, then commit; language hint ["hi","en"] |
 | STT fallback   | Browser speech recognition, then a text box        | Used if Flow is down or over 8 s                           |
-| Model          | Gemini API behind a single adapter                 | Provider and model from env (`LLM_PROVIDER`, `LLM_MODEL`, `GEMINI_API_KEY`); temperature 0; JSON only |
+| Model          | Gemini API behind a single adapter                 | Env: `LLM_PROVIDER`, `LLM_MODEL` (default `gemini-3.5-flash-lite`), `GEMINI_API_KEY`, `LLM_THINKING_LEVEL` (default `minimal`); temperature 0; JSON only; one quick retry on 429/503 |
 | Text to speech | Recorded mp3s (fixed lines) + browser TTS (others) | All spoken words come from team text files                 |
 | Content        | Team-written text files                            | Every word users see or hear                               |
 | Packaging      | Docker (proposed, see Deployment)                  | Codebase deliverable                                       |

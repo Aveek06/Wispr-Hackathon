@@ -32,8 +32,9 @@ Every variable is optional. Placeholders are in `.env.example`.
 | `FLOW_API_KEY` | Wispr Flow API key (server side only). Used to mint short-lived browser tokens at `/api/flow-token`. | Voice shows "key not set" and falls back to the browser's speech recognition, then a text box. |
 | `GEMINI_API_KEY` | Gemini API key (server side only). Used for the scam check. | The check shows "key not set". |
 | `LLM_PROVIDER` | Model provider for the single adapter. Default `gemini`. | Default is used. |
-| `LLM_MODEL` | Model name. Default `gemini-2.5-flash`. | Default is used. |
-| `LLM_THINKING_BUDGET` | Optional integer. Caps Gemini thinking tokens to keep answers fast. | Not sent. |
+| `LLM_MODEL` | Model name. Default `gemini-3.5-flash-lite`. | Default is used. |
+| `LLM_THINKING_LEVEL` | Optional. For Gemini 3 models: `minimal`, `low`, `medium` or `high`. Lower is faster. Default `minimal`. | Default is used. |
+| `LLM_THINKING_BUDGET` | Optional integer for older Gemini 2.5 models. Caps thinking tokens. | Not sent. |
 | `SAFE_VERDICT_ENABLED` | Set to `false` to turn off the "looks safe" verdict. Everything safe becomes "not sure". | `true`. |
 
 Keys never reach the browser. The browser only gets a short-lived Wispr Flow token.
@@ -65,6 +66,15 @@ GEMINI_API_KEY=... python eval.py --split all
 ```
 
 `tests/cases.csv` has 100 cases in English, Hindi and Hinglish: 60 dev and 40 hidden. `eval.py` reports scams caught, false alarms and scams called safe. If any scam in the hidden set is called safe, it writes `backend/safe_verdict_off.flag`, which switches the "safe" verdict off.
+
+Latest run (2026-11-29, `gemini-3.5-flash-lite`, thinking level `minimal`, about 2 to 3 seconds per check):
+
+| Split | Scams called scam | Scams called safe | False alarms (safe called scam) | Not-sure cases |
+| --- | --- | --- | --- | --- |
+| Dev (60) | 33 of 33 | 0 | 0 of 18 | 8 not sure, 1 scam |
+| Hidden (40) | 22 of 22 | 0 | 0 of 12 | 6 of 6 not sure |
+
+The prompt was tuned on the dev split only. These are small, team-written test sets, so treat them as a smoke test, not proof of real-world accuracy. The model service sometimes returns temporary overload errors; the app then says "I couldn't check this. Please ask someone you trust."
 
 GitHub Actions runs the tests, a JavaScript syntax check, and `docker compose up --build` from a clean clone with no `.env`, then checks the main screen and the "key not set" responses.
 

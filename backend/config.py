@@ -28,7 +28,7 @@ def llm_provider() -> str:
 
 
 def llm_model() -> str:
-    return env("LLM_MODEL", "gemini-2.5-flash")
+    return env("LLM_MODEL", "gemini-3.5-flash-lite")
 
 
 def llm_api_key() -> str:
@@ -45,6 +45,11 @@ def thinking_budget() -> int | None:
         return int(raw)
     except ValueError:
         return None
+
+
+def thinking_level() -> str | None:
+    level = env("LLM_THINKING_LEVEL").lower()
+    return level if level in {"minimal", "low", "medium", "high"} else None
 
 
 def safe_verdict_enabled() -> bool:

@@ -18,7 +18,11 @@ CASES = config.ROOT / "tests" / "cases.csv"
 
 async def run_case(sem, row):
     async with sem:
-        result = await check.run_check(row["text"], row["input_type"])
+        for attempt in range(5):  # eval measures classification, not availability: retry model errors
+            result = await check.run_check(row["text"], row["input_type"])
+            if result.get("status") != "err_model":
+                break
+            await asyncio.sleep(3 * (attempt + 1))
     return row, result
 
 
@@ -29,7 +33,7 @@ def verdict_of(result):
 async def main(split):
     with CASES.open(encoding="utf-8", newline="") as handle:
         rows = [r for r in csv.DictReader(handle) if split == "all" or r["split"] == split]
-    sem = asyncio.Semaphore(4)
+    sem = asyncio.Semaphore(1)
     outcomes = await asyncio.gather(*(run_case(sem, r) for r in rows))
 
     if any(r.get("status") == "key_not_set_llm" for _, r in outcomes):
@@ -53,6 +57,12 @@ async def main(split):
         print(f"scams called safe (must be 0): {len(called_safe)}")
         print(f"false alarms (safe -> scam):   {len(false_alarms)}/{len(safes)}")
         print(f"other outcomes on scams:       { {k: v for k, v in got.items() if k not in ('scam', 'unsure', 'safe')} }")
+        for expected in ("scam", "unsure", "safe"):
+            counts = Counter(v for r, v, _ in items if r["expected_verdict"] == expected)
+            print(f"  expected {expected:<6} -> {dict(counts)}")
+        missed = [f"{r['id']}={v}" for r, v, _ in scams if v != "scam"]
+        if missed:
+            print(f"  scams not called scam: {', '.join(missed)}")
         for row, verdict, _ in called_safe + false_alarms:
             print(f"  ! {row['id']}: expected {row['expected_verdict']}, got {verdict}")
         if name == "hidden" and called_safe:

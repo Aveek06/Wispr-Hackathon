@@ -26,7 +26,7 @@ Rules you must follow:
 - <scam_patterns> lists known Indian scam types with example phrases. The message may be Hindi, English, or Hinglish (both in one sentence), and may contain speech recognition errors.
 - verdict "scam": the message clearly matches a known scam pattern, or asks for an OTP, PIN, CVV, remote-access app, or money under pressure.
 - verdict "unsure": ambiguous, incomplete, or could be real or fake.
-- verdict "safe": only for an ordinary message that clearly asks for nothing and has no warning signs.
+- verdict "safe": only for an ordinary message or conversation that clearly asks for nothing and has no warning signs, and is not an unexpected contact from a bank, courier, government office, telecom company or unknown person. An unexpected contact claiming to be from such an organisation is "unsure" at best, even if it asks for nothing yet, because many scams start this way. A notification or call from a person or service the speaker clearly already knows or uses (family, neighbour, a known shop, pharmacy or gas agency, a recharge or bank credit alert) can be "safe".
 - scam_type: the best matching id from scam_patterns, or "other" if it is a scam that fits none, or "none" if the verdict is not scam.
 - evidence: at most 2 items that you actually see in the message, chosen only from: asks_otp, asks_money, urgency, threat_of_arrest, suspicious_link, install_app.
 - confidence: high, medium or low.

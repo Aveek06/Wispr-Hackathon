@@ -1,4 +1,5 @@
 """Single adapter for the language model. Provider and model come from env."""
+import asyncio
 import json
 
 import httpx
@@ -28,8 +29,11 @@ async def generate_json(system: str, user: str, schema: dict, timeout: float = 9
         "responseMimeType": "application/json",
         "responseSchema": schema,
     }
+    level = config.thinking_level()
     budget = config.thinking_budget()
-    if budget is not None:
+    if level:
+        generation["thinkingConfig"] = {"thinkingLevel": level}
+    elif budget is not None:
         generation["thinkingConfig"] = {"thinkingBudget": budget}
 
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{config.llm_model()}:generateContent"
@@ -41,6 +45,9 @@ async def generate_json(system: str, user: str, schema: dict, timeout: float = 9
     try:
         async with httpx.AsyncClient(timeout=timeout) as client:
             response = await client.post(url, headers={"x-goog-api-key": key}, json=body)
+            if response.status_code in (429, 503):  # temporary overload: one quick retry
+                await asyncio.sleep(0.5)
+                response = await client.post(url, headers={"x-goog-api-key": key}, json=body)
     except httpx.HTTPError as exc:
         raise LLMError(type(exc).__name__) from exc
     if response.status_code != 200:
