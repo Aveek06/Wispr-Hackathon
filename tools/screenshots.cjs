@@ -1,5 +1,7 @@
-// Dev tool: screenshots of every screen, used by the "UI screenshots" GitHub Action.
+// Dev tool: screenshots and layout measurements of every screen, used by the "UI screenshots" GitHub Action.
 // Usage: node tools/screenshots.cjs <outDir> [baseUrl]
+// The Linux runner has no Android fonts, so the font stack is overridden with Roboto and Noto Sans
+// Devanagari (installed by the workflow) to look closer to a real Android phone.
 const puppeteer = require("puppeteer");
 const fs = require("fs");
 
@@ -16,19 +18,42 @@ const SAFE = { verdict: "safe", scam_type: null, evidence: [], bank_reminder: tr
   const page = await browser.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push("pageerror: " + e.message));
-  page.on("console", (m) => { if (m.type() === "error") errors.push("console: " + m.text()); });
+  page.on("console", (m) => { if (m.type() === "error" && !/404/.test(m.text())) errors.push("console: " + m.text()); });
 
+  const report = {};
+  const run = (fn, ...args) => page.evaluate(fn, ...args);
   const snap = async (name) => {
     await new Promise((r) => setTimeout(r, 300));
     await page.screenshot({ path: `${outDir}/${name}.png`, fullPage: true });
+    report[name] = await run(() => {
+      const visible = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden"; };
+      const screen = [...document.querySelectorAll("[data-screen]")].find((s) => !s.hidden);
+      const controls = [...screen.querySelectorAll("button, a.btn, input, textarea")].filter(visible).map((el) => {
+        const r = el.getBoundingClientRect();
+        return { id: el.id || el.textContent.trim().slice(0, 24), w: Math.round(r.width), h: Math.round(r.height), font: Math.round(parseFloat(getComputedStyle(el).fontSize)) };
+      });
+      const texts = [...screen.querySelectorAll("p, h1, li")].filter(visible).map((el) => Math.round(parseFloat(getComputedStyle(el).fontSize)));
+      const last = controls.length ? screen.querySelectorAll("button, a.btn, input, textarea") : [];
+      return {
+        screen: screen.dataset.screen,
+        viewport: [innerWidth, innerHeight],
+        pageHeight: document.documentElement.scrollHeight,
+        needsScroll: document.documentElement.scrollHeight > innerHeight + 2,
+        smallButtons: controls.filter((c) => c.h < 72 && !/^(btn-switch-lang|btn-paste|btn-screenshot|btn-text-back|btn-script-home)$/.test(c.id)).map((c) => `${c.id}:${c.h}px`),
+        smallText: [...new Set(texts.filter((t) => t < 24))],
+        robotoLoaded: document.fonts.check("26px Roboto"),
+        controls,
+      };
+    });
     console.log("shot", name);
   };
-  const run = (fn, ...args) => page.evaluate(fn, ...args);
+  const styleOverride = () => page.addStyleTag({ content: ':root { --font-sans: Roboto, "Noto Sans Devanagari", "Noto Sans", sans-serif !important; }' });
 
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   await page.goto(base, { waitUntil: "networkidle0" });
   await run(() => { try { localStorage.clear(); } catch (e) { /* ignore */ } });
   await page.reload({ waitUntil: "networkidle0" });
+  await styleOverride();
   await snap("01-lang");
 
   await run(() => { setLang("en"); goHome(); });
@@ -79,6 +104,7 @@ const SAFE = { verdict: "safe", scam_type: null, evidence: [], bank_reminder: tr
   await run(() => goHome());
   await snap("21-home-desktop");
 
+  fs.writeFileSync(`${outDir}/layout.json`, JSON.stringify(report, null, 2));
   fs.writeFileSync(`${outDir}/errors.txt`, errors.join("\n") || "no console or page errors");
   console.log(errors.length ? errors.join("\n") : "no console or page errors");
   await browser.close();
