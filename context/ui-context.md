@@ -1,69 +1,57 @@
-# UI Context
+# UI Context (redesign, 2026-11-29)
 
-## Design Source
+Built with the method of three design skills: ui-ux-pro-max (design-system search, UX rules), impeccable (mode,
+direction, craft floor) and taste-skill (anti-slop principles). Tools used: the ui-ux-pro-max Python search,
+and CI screenshots (Chrome is blocked on the dev PC). Source of truth is `frontend/style.css` (tokens in `:root`).
 
-Spec-first, accessibility-first UI for users aged 60+. The exact
-sizes and colours below come from the product prompt and take
-priority. Hallmark (`.claude/skills/hallmark`) is used for
-visual polish only (user's decision): typography, spacing,
-surfaces and finish, plus its lint/audit pass. Its landing-page
-habits (small labels, word limits per screen) must not override
-the spec: result screens stay full-screen red/amber/green, text
-24 px or larger, buttons 72 px or taller.
+## Product and mode
 
-## Theme
+- Product: a voice-first scam check for people aged 60+ in India, in Hindi or English, answering in one spoken sentence.
+- Mode (impeccable): Operate. A person is mid-task and often frightened. Scanability, big targets and plain
+  structure outrank expression; character lives in a few precise details.
 
-Large, calm, high-contrast, one task per screen. Each result
-screen is a full-screen colour (red, amber, green) so the
-verdict is understood even without reading. No menus, no login,
-no small controls. Every screen shows its text large and speaks
-the same words.
+## Hard limits (from the product spec, not negotiable)
 
-## Colors
+- Text 24px or larger. Buttons 72px or taller. No menus, no login.
+- Verdict screens are full-screen red `#C62828`, amber `#F9A825`, green `#2E7D32`.
+- Speak is blue; emergency is red. Every word on screen comes from `content/*.json`.
+- Every colour is a token. No `transition: all`; only transform and opacity animate; reduced motion respected.
+- Every element id and `data-*` attribute used by `app.js` stays stable.
 
-All components must use these as CSS custom properties; no
-hardcoded hex values outside the token block.
+## Direction (impeccable's five lines)
 
-| Role                      | CSS Variable        | Value                |
-| ------------------------- | ------------------- | -------------------- |
-| Scam result background    | `--state-scam`      | `#C62828`            |
-| Not-sure result background| `--state-unsure`    | `#F9A825`            |
-| Looks-safe background     | `--state-safe`      | `#2E7D32`            |
-| Speak button              | `--accent-speak`    | blue (hex TBD)       |
-| Emergency button          | `--accent-emergency`| red (reuse scam red) |
-| Page background / text    | `--bg-base`, `--text-primary` | TBD, must meet WCAG AA on every state colour (amber needs dark text) |
+- Product: see above.
+- Character: calm, plain, steady.
+- World: a warm home, the notepad beside the phone. Paper `#F6F2E9`, ink `#16202B`, one trusted blue.
+- Moments: the Speak circle and listening ring; the verdict screen with its seal.
+- Signature: chunky buttons that visibly sink when pressed (a bottom edge, 4px travel), and a shape-coded verdict
+  seal (shield with cross, question mark or tick) so red and green are never the only cue.
 
-## Typography
+## Tokens (see `:root`)
 
-- Body text 24 px or larger; headlines larger.
-- Hindi (Devanagari) and Latin text must both render well; font
-  TBD (system font stack that supports Devanagari on Android is
-  the safe default).
+- Surfaces: `--paper`, `--surface`, `--ink`, `--ink-soft`, `--line`.
+- Voice: `--voice #0B57A8`, `--voice-deep`, `--voice-tint`. Danger: `--alarm`, `--alarm-deep`.
+- Verdicts: `--state-scam`, `--state-unsure`, `--state-safe`; text on them `--on-color` and `--on-amber`; veils for cards.
+- Type: Khula (Latin and Devanagari in one family, SIL OFL, self-hosted in `frontend/fonts`, weights 400, 600, 800).
+  Sizes 24 (floor), 26 body, 28 button, 30 lead, 40 headline. Unitless line height; taller for Devanagari.
+- Shape: radius 20 cards, 18 buttons, circles for the mic. Spacing 4/8/12/16/20/24.
 
-## Sizing and Touch
+## Layout rules
 
-- Buttons 72 px tall or taller, full-width on phone.
-- First-launch language buttons (हिन्दी, English) are huge.
-- Mic-level bar and a visible Stop on S2.
+- Thumb reach: content at the top, actions pinned to the bottom of the screen.
+- One idea per screen. Home: wordmark and language chip, prompt, the Speak circle, emergency, paste and screenshot.
+- Listening: a ring that grows with the voice (a pulsing ring when the level is unknown) and a Stop button.
+- Result: seal and headline, reasons, one action card, then Say it again / Slower / Check another / Tell my family.
+- Emergency: "Question n of 6" with a six-segment progress bar; options as full-width buttons.
+- Column capped at 34rem and centred on wide screens.
 
-## Component Library
+## Verification
 
-None. Plain components in the PWA; no UI library unless the
-Docker template provides one.
+- `tools/screenshots.cjs` (GitHub Action "UI screenshots", branches named `ui-*`) renders 22 screens and writes
+  `layout.json`: page height, scroll, buttons under 72px, text under 24px. At 390x844 every screen fits one screen
+  except the emergency script card. A hand check on a real phone is still needed.
 
-## Layout Patterns
+## Lessons
 
-- One screen per step (S1 to S6), single column, large gaps.
-- Result: full-screen colour, headline, at most 2 reasons, one
-  action, then buttons (Say it again, Slower, Check another,
-  Tell my family after a scam).
-- Emergency: one skippable question per screen, then a large
-  card with the 1930 script and three buttons (Call 1930, Read it
-  to me, Send to my family).
-- Text box only as a fallback (after 2 failures) or via "Paste a
-  message".
-
-## Icons
-
-Minimal: a microphone for Speak and the level bar; text labels
-on every button (never icon-only).
+- Never put the current screen name in `data-screen` on `<body>`: the show/hide code selects every `[data-screen]`.
+- Keep the root font size at the browser default so `rem` tokens mean what they say.

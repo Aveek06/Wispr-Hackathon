@@ -190,7 +190,7 @@ p { overflow-wrap: break-word; }
 
 .home-top { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); }
 .wordmark { font-size: var(--text-lead); font-weight: 800; letter-spacing: 0; }
-.mic-stage { display: grid; place-items: center; padding-block: 0.5rem; }
+.mic-stage { flex: 1; display: grid; place-items: center; padding-block: 0.5rem; }
 .home-bottom { margin-top: auto; display: flex; flex-direction: column; gap: var(--gap); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); }
 .pair .btn { font-size: var(--text-small); padding-inline: 0.75rem; }
@@ -393,6 +393,20 @@ p { overflow-wrap: break-word; }
   background: var(--state-unsure);
 }
 .banner[hidden] { display: none; }
+
+/* ---------- short phones (360x640 and similar): tighter, never smaller than the floors ---------- */
+
+@media (max-height: 720px) {
+  .screen { gap: 0.75rem; padding-block: 0.75rem 1rem; }
+  .mic-btn { width: 10rem; height: 10rem; }
+  .mic-btn .icon { width: 3rem; height: 3rem; }
+  .verdict-icon { width: 4.5rem; height: 4.5rem; }
+  .verdict-icon svg { width: 3rem; height: 3rem; }
+  .headline { font-size: 2.125rem; }
+  .action-card { padding: 1rem; }
+  .result-buttons { gap: 0.75rem; }
+  .btn { box-shadow: 0 0.25rem 0 var(--edge); }
+}
 
 /* ---------- motion ---------- */
 
