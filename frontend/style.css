@@ -1,10 +1,10 @@
 /* ScamChecker: big text, big buttons, high contrast. Every colour is a token. */
 :root {
   --bg-base: #FAF8F2;
-  --bg-surface: #FFFFFF;
+  --bg-surface: #FFFEFA;
   --text-primary: #1A1A1A;
   --text-muted: #4A4A4A;
-  --text-on-dark: #FFFFFF;
+  --text-on-dark: #FFFDF8;
   --border-default: #1A1A1A;
   --accent-speak: #1565C0;
   --accent-emergency: #C62828;
@@ -50,7 +50,13 @@ main { min-height: 100dvh; display: flex; }
 
 h1 { font-size: var(--text-lead); margin: 0; line-height: 1.25; overflow-wrap: break-word; }
 p { margin: 0; overflow-wrap: break-word; }
+h1, .lead, .headline { text-wrap: balance; }
 .lead { font-size: var(--text-lead); font-weight: 600; }
+
+/* Devanagari needs more line height than Latin so the marks above and below do not collide */
+:lang(hi) body { line-height: 1.6; }
+:lang(hi) h1, :lang(hi) .lead, :lang(hi) .action, :lang(hi) .reasons { line-height: 1.5; }
+:lang(hi) .headline { line-height: 1.35; }
 .muted { color: var(--text-muted); }
 .transcript {
   font-size: var(--text-lead);
@@ -80,8 +86,15 @@ p { margin: 0; overflow-wrap: break-word; }
   border: 3px solid transparent;
   border-radius: var(--radius);
   cursor: pointer;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
 }
 .btn[hidden] { display: none; }
+.btn:active, .link-btn:active { transform: scale(0.97); opacity: 0.85; }
+.btn:disabled, .btn[aria-disabled="true"], .link-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
 .btn-speak { background: var(--accent-speak); }
 .btn-emergency { background: var(--accent-emergency); }
 .btn-plain {
@@ -155,12 +168,27 @@ p { margin: 0; overflow-wrap: break-word; }
 }
 .level-fill {
   height: 100%;
-  width: 4%;
+  width: 100%;
   background: var(--accent-speak);
-  transition: width 80ms linear;
+  transform: scaleX(0.04);
+  transform-origin: left center;
+  transition: transform 80ms linear;
 }
 .level.indeterminate .level-fill { animation: pulse 1.2s ease-in-out infinite; }
-@keyframes pulse { 0%, 100% { width: 15%; } 50% { width: 70%; } }
+@keyframes pulse { 0%, 100% { transform: scaleX(0.15); } 50% { transform: scaleX(0.7); } }
+
+.verdict-icon { display: flex; }
+.verdict-icon svg {
+  width: 6rem;
+  height: 6rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.listen-icon { align-self: center; color: var(--accent-speak); }
+.listen-icon svg { width: 6rem; height: 6rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .spinner {
   width: 4rem;
@@ -198,7 +226,8 @@ p { margin: 0; overflow-wrap: break-word; }
 .result-buttons { display: flex; flex-direction: column; gap: 1rem; margin-top: 0.5rem; }
 
 @media (prefers-reduced-motion: reduce) {
-  .level-fill { transition: none; }
-  .level.indeterminate .level-fill { animation: none; width: 50%; }
+  .level-fill, .btn { transition: none; }
+  .level.indeterminate .level-fill { animation: none; transform: scaleX(0.5); }
+  .btn:active, .link-btn:active { transform: none; }
   .spinner { animation: none; }
 }

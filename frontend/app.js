@@ -503,7 +503,7 @@ async function captureTranscript(onLevel) {
 function setLevel(fillEl, wrapEl, value) {
   if (value === null) { wrapEl.classList.add("indeterminate"); return; }
   wrapEl.classList.remove("indeterminate");
-  fillEl.style.width = `${Math.max(4, Math.round(value * 100))}%`;
+  fillEl.style.transform = `scaleX(${Math.max(0.04, Math.min(1, value))})`;
 }
 
 async function startListening() {
@@ -610,10 +610,18 @@ function renderOutcome(data) {
   showError(line(known.includes(data.status) ? data.status : "err_model"));
 }
 
+/* Each verdict has its own shape as well as its colour, so it reads without telling red from green. */
+const VERDICT_ICONS = {
+  scam: '<svg viewBox="0 0 64 64"><path d="M32 6 54 14v16c0 14-10 24-22 28C20 54 10 44 10 30V14z"/><path d="M23 23l18 18M41 23 23 41"/></svg>',
+  unsure: '<svg viewBox="0 0 64 64"><path d="M32 6 54 14v16c0 14-10 24-22 28C20 54 10 44 10 30V14z"/><path d="M24 25c0-5 4-8 8-8s8 3 8 7c0 4-4 5-7 7-1 1-1 3-1 5"/><path d="M32 44v.5"/></svg>',
+  safe: '<svg viewBox="0 0 64 64"><path d="M32 6 54 14v16c0 14-10 24-22 28C20 54 10 44 10 30V14z"/><path d="M22 32l7 7 14-15"/></svg>',
+};
+
 function renderResult(data) {
   const verdict = data.verdict;
   const section = document.querySelector('[data-screen="result"]');
   section.className = `screen screen-result verdict-${verdict}`;
+  $("result-icon").innerHTML = VERDICT_ICONS[verdict] || "";
 
   const headline = line(`result_${verdict}_headline`);
   const reasons = (data.evidence || []).slice(0, 2).map((e) => line(`reason_${e}`));

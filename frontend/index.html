@@ -35,6 +35,9 @@
     </section>
 
     <section data-screen="listen" class="screen" hidden>
+      <div class="listen-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </div>
       <p id="listen-title" class="lead" data-i18n="listening_title"></p>
       <div class="level" aria-hidden="true"><div id="level-fill" class="level-fill"></div></div>
       <button id="btn-stop" class="btn btn-emergency" type="button" data-i18n="btn_stop"></button>
@@ -54,6 +57,7 @@
     </section>
 
     <section data-screen="result" class="screen screen-result" hidden>
+      <div id="result-icon" class="verdict-icon" aria-hidden="true"></div>
       <h1 id="result-headline" class="headline"></h1>
       <ul id="result-reasons" class="reasons"></ul>
       <p id="result-action" class="action"></p>
