@@ -3,6 +3,7 @@
 120 BPM, so a beat is 0.5s and every cut in video.html lands on a beat. The track is built with a fixed seed,
 so every run gives the same file. Usage: python launch/make_audio.py out.wav
 """
+import os
 import sys
 import wave
 
@@ -206,6 +207,7 @@ mix = np.tanh(1.25 * mix) / np.tanh(1.25)
 mix *= 0.89 / np.max(np.abs(mix))
 
 out = sys.argv[1] if len(sys.argv) > 1 else "launch-audio.wav"
+os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
 pcm = (np.clip(mix.T, -1, 1) * 32767).astype("<i2")
 with wave.open(out, "wb") as w:
     w.setnchannels(2)

@@ -59,6 +59,7 @@ async function frame(page, t) {
       console.log("still", t);
     }
   } else if (mode === "video") {
+    fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
     const poster = await page.evaluate(() => window.__poster);
     const end = await page.evaluate(() => window.__end);
     const total = Math.round(end * FPS);
