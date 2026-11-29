@@ -27,7 +27,18 @@ change.
 - CI: `.github/workflows/ci.yml` (pytest, node --check, and
   `docker compose up --build` with no .env, then curl checks) runs
   on every push.
-- Still to do: README for the repo, Flow and Gemini keys (local
+- Organizer FAQ (confirmed by user): no working keys needed and
+  do not commit real keys; `.env.example` lists every env var with
+  placeholders; the app must start with `docker compose up` and
+  show its main screen with no .env; a key-dependent feature may
+  just show "key not set". Our app already behaves this way.
+- README.md written (not yet pushed). Deck text drafted in
+  `docs/pitch-deck-text.md` (not committed; has [BRACKETS] to fill:
+  track, team names, eval results, market sizing source, cost per
+  check, links). Stats are unverified: 12.7 lakh complaints and
+  ~149 million aged 60+ (UNFPA India Ageing Report 2023) need a
+  source check.
+- Still to do: push README, Flow and Gemini keys (local
   `.env`, never committed), real-browser test of the UI on a
   phone, run `eval.py`, demo video, PDF deck, optional Render link.
 - Wispr Flow key not yet provided; the voice path is untested and
