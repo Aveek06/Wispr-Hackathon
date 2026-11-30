@@ -615,7 +615,7 @@ async function runCheckRequest(url, payload, timeoutMs) {
 
 function renderOutcome(data) {
   if (data.status === "ok") { renderResult(data); return; }
-  const known = ["err_language", "err_spoken_link", "key_not_set_llm", "err_image_unreadable"];
+  const known = ["err_language", "err_spoken_link", "key_not_set_llm", "err_image_unreadable", "err_off_topic"];
   showError(line(known.includes(data.status) ? data.status : "err_model"));
 }
 

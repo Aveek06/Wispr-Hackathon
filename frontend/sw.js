@@ -1,4 +1,4 @@
-const CACHE = "scamchecker-v1";
+const CACHE = "scamchecker-v2";
 const SHELL = ["/", "/style.css", "/app.js", "/pcm-worklet.js", "/icon.svg", "/manifest.webmanifest", "/content/en.json", "/content/hi.json"];
 
 self.addEventListener("install", (event) => {

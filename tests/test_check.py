@@ -225,3 +225,39 @@ def test_triage_is_passed_as_trusted_tag(monkeypatch):
     fake = model_says(monkeypatch, good(verdict="unsure", confidence="low"))
     run("they called me today", triage="otp")
     assert "<triage>otp</triage>" in fake.user
+
+
+# ---- off-topic guard: random words, questions to the app, chit-chat ----
+
+def test_off_topic_safe_or_unsure_becomes_not_a_message():
+    assert check.finalize(good(input_kind="other"), []) == {"status": "err_off_topic"}
+    assert check.finalize(good(verdict="unsure", confidence="low", input_kind="other"), []) == {"status": "err_off_topic"}
+
+
+def test_off_topic_can_never_hide_a_scam_or_a_warning_sign():
+    scam = check.finalize(good(verdict="scam", scam_type="digital_arrest", input_kind="other"), [])
+    assert scam["status"] == "ok" and scam["verdict"] == "scam"
+    assert check.finalize(good(verdict="unsure", input_kind="other"), ["keyword_otp"])["status"] == "ok"
+    assert check.finalize(good(verdict="unsure", evidence=["asks_money"], input_kind="other"), [])["status"] == "ok"
+
+
+def test_missing_input_kind_changes_nothing():
+    assert check.finalize(good(), [])["verdict"] == "safe"
+
+
+def test_run_check_returns_off_topic_from_the_model(monkeypatch):
+    model_says(monkeypatch, good(input_kind="other"))
+    assert run("write me a poem about cats") == {"status": "err_off_topic"}
+
+
+@pytest.mark.parametrize("text", ["?", "...", "ok", "  !! ", "।"])
+def test_nothing_to_check_skips_the_model(monkeypatch, text):
+    fake = model_says(monkeypatch, good())
+    assert run(text) == {"status": "err_off_topic"}
+    assert not hasattr(fake, "user")
+
+
+def test_schema_asks_the_model_for_input_kind():
+    schema = check.response_schema()
+    assert "input_kind" in schema["required"]
+    assert schema["properties"]["input_kind"]["enum"] == ["call_or_message", "other"]
