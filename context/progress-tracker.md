@@ -155,8 +155,12 @@ change.
   Per-visitor in-memory rate limit added (`RATE_LIMIT_PER_MIN`,
   default 60; screenshots a quarter; global cap 10x) so a public
   link cannot burn the Gemini quota; 57 tests pass. The service
-  itself is NOT created yet: it needs the user's Render account
-  (New > Blueprint > this repo). Free plan sleeps when idle.
+  itself was created by the user on 2026-11-30 and is live at
+  https://scamchecker-l01b.onrender.com. Checked: home, content,
+  manifest, sw, fonts load; /api/health ok (llm_configured true);
+  English scam and safe, and Hindi digital-arrest verdicts correct;
+  /api/flow-token returns key_not_set_flow. Real-phone test still
+  open. Free plan sleeps when idle. Link added to the README.
 - UI polish (was on branch `ui-polish`): found via CI screenshots that the root font-size bug
   (`html` at 26px) made every rem 1.6x too big (buttons ~117px,
   every result screen 1500 to 1900px tall). Fixed: root 16px, so

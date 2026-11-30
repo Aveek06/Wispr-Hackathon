@@ -4,6 +4,8 @@
 
 A person presses one big button and says what happened, in Hindi, English or Hinglish: "Someone from my bank says my card will be blocked and wants the number from my SMS." The app shows and says a short verdict with one thing to do. If they already shared an OTP or sent money, an emergency flow builds a short script to read to the 1930 cyber crime helpline.
 
+**Live link:** https://scamchecker-l01b.onrender.com (free hosting: if nobody has visited for a while, the first load can take about a minute).
+
 **Core rule:** the AI only decides what is happening. Every word users see or hear comes from text files our team wrote (`content/en.json`, `content/hi.json`), shown as large text and spoken together.
 
 ## Run it
