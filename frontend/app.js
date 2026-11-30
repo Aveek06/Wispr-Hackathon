@@ -66,6 +66,7 @@ function applyStaticText() {
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
   const other = state.lang === "hi" ? "en" : "hi";
   $("btn-switch-lang").textContent = tIn(other, other === "hi" ? "lang_hi" : "lang_en");
+  $("btn-switch-lang").lang = other; // so a screen reader says it in the other language's voice
 }
 
 function setLang(lang) {
@@ -81,6 +82,12 @@ function show(name) {
   document.querySelectorAll("[data-screen]").forEach((s) => { s.hidden = s.dataset.screen !== name; });
   document.body.dataset.view = name;
   window.scrollTo(0, 0);
+  // A screen reader follows focus, so move it to the new screen's title and it reads what changed.
+  const title = document.querySelector(`[data-screen="${name}"] [data-focus]`);
+  if (title) {
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+  }
 }
 
 let bannerTimer = null;

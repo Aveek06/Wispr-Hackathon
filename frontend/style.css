@@ -169,6 +169,9 @@ p { overflow-wrap: break-word; }
   outline-offset: 0.1875rem;
 }
 
+/* focus moved to a screen title by script is for screen readers, so it draws no ring */
+[data-focus]:focus { outline: none; }
+
 .icon {
   width: 2rem;
   height: 2rem;
