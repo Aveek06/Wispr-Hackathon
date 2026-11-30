@@ -161,6 +161,16 @@ change.
   English scam and safe, and Hindi digital-arrest verdicts correct;
   /api/flow-token returns key_not_set_flow. Real-phone test still
   open. Free plan sleeps when idle. Link added to the README.
+- Small polish (2026-11-30, branch `ui-a11y`, merged): on the
+  script screen the Call 1930 button now sits right under the title,
+  above the script card, so it is visible without scrolling at
+  390x844 and 360x640. Screen reader support: each screen has one
+  `data-focus` title (role heading, level 1), and `show()` moves
+  focus there so TalkBack and VoiceOver read the new screen;
+  Hindi text is tagged `lang="hi"` (language buttons and the
+  language switch chip); the checking screen no longer sets
+  `aria-busy`. CI screenshots: no button under 72px, no text under
+  24px, no new scrolling. Not yet tested with a real screen reader.
 - UI polish (was on branch `ui-polish`): found via CI screenshots that the root font-size bug
   (`html` at 26px) made every rem 1.6x too big (buttons ~117px,
   every result screen 1500 to 1900px tall). Fixed: root 16px, so
